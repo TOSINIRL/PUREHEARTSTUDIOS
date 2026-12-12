@@ -4120,3 +4120,20 @@ footer h3,
     text-transform: uppercase;
     margin: 0;
 }
+
+/* =========================================
+   HIDE STRAY CONFIRM BUTTON & CONFIRMATION ICONS
+   ========================================= */
+/* 1. Hide the stray gold CONFIRM BOOKING button outside the modal */
+body>.submit-btn,
+section>.submit-btn:not(#bookingForm .submit-btn),
+.booking-section>.submit-btn,
+#booking>.submit-btn {
+    display: none !important;
+}
+
+/* 2. Hide the Appointment Confirmation circle & phone icons */
+.appointment-confirmation .confirmation-side-image,
+.confirmation-side-image {
+    display: none !important;
+}
