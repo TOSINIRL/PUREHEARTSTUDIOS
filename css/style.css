@@ -3127,3 +3127,166 @@ body {
     line-height: 1.6;
     margin: 0;
 }
+
+/* =========================================
+   PURE HEARTED STUDIOZ: ROSE PINK & GOLD THEME
+   ========================================= */
+:root {
+    --phs-rose-light: #fdf6f8;
+    --phs-rose-blush: #f7e4ea;
+    --phs-rose-mid: #e49ab0;
+    --phs-rose-deep: #c96f8b;
+    --phs-plum-ink: #3b1d2a;
+    --phs-gold: #d8b26e;
+    --phs-gold-light: #f3d9a4;
+}
+
+/* Top Navbar -> Soft Dusty Rose with Gold Bottom Border */
+.navbar,
+header {
+    background: linear-gradient(135deg, #d98ba3 0%, #c8728d 100%) !important;
+    border-bottom: 1.5px solid var(--phs-gold) !important;
+}
+
+.nav-link,
+.logo-text {
+    color: #ffffff !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--phs-gold-light) !important;
+}
+
+/* Gold Buttons & Accents */
+.btn-primary,
+.cta-btn,
+.book-btn,
+.social-pill-btn.primary {
+    background: linear-gradient(135deg, #e5c384 0%, #c99e52 100%) !important;
+    color: #2c1520 !important;
+    border: 1px solid #f3d9a4 !important;
+    box-shadow: 0 6px 18px rgba(201, 158, 82, 0.28) !important;
+}
+
+/* Light Sections -> Soft Petal Blush */
+.estimator-section,
+.lookbook-section {
+    background-color: var(--phs-rose-light) !important;
+}
+
+.prep-policies-section,
+.aftercare-section {
+    background-color: #ffffff !important;
+}
+
+/* Headings & Eyebrows */
+h1,
+h2,
+h3,
+.section-header h2 {
+    color: var(--phs-plum-ink) !important;
+}
+
+.hero h1 {
+    color: #ffffff !important;
+}
+
+.hero h1 span,
+.hero h1 em,
+.lookbook-eyebrow,
+.aftercare-eyebrow,
+.section-eyebrow {
+    color: var(--phs-gold) !important;
+}
+
+/* Dark Footer / Contact / Summary Cards -> Rich Rose-Mauve & Gold */
+.contact,
+footer,
+.estimator-summary {
+    background: linear-gradient(160deg, #b85d79 0%, #8e3f58 100%) !important;
+    color: #ffffff !important;
+    border-top: 2px solid var(--phs-gold) !important;
+}
+
+.contact h2,
+.contact h3,
+footer h3,
+.summary-style-title {
+    color: #ffffff !important;
+}
+
+.metric-value,
+.summary-eyebrow {
+    color: var(--phs-gold-light) !important;
+}
+
+/* Gold Borders & Number Badges on Cards */
+.prep-item[open],
+.aftercare-card:hover,
+.lookbook-card,
+.estimator-card {
+    border-color: var(--phs-gold) !important;
+}
+
+.aftercare-num,
+.est-pill.selected {
+    background: var(--phs-rose-deep) !important;
+    color: #ffffff !important;
+    border-color: var(--phs-gold) !important;
+}
+
+/* =========================================
+   PRICE LIST SECTION -> HOT PINK & GOLD
+   ========================================= */
+.pricing,
+#pricing,
+.price-list-section {
+    background: linear-gradient(160deg, #ff2a85 0%, #b80b54 100%) !important;
+    color: #ffffff !important;
+}
+
+.pricing h2,
+#pricing h2,
+.price-list-section h2,
+.pricing .section-header p,
+#pricing .section-header p {
+    color: #ffffff !important;
+}
+
+/* Price List Card Headers (LOCS, MENS BRAIDS, WOMENS BRAIDS) */
+.price-card-header,
+.pricing-card-header,
+.pricing-category-header,
+.price-category h3,
+.pricing-card>div:first-child {
+    background: linear-gradient(135deg, #e61970 0%, #9e0848 100%) !important;
+    color: #f5dfad !important;
+    border-bottom: 1.5px solid #d8b26e !important;
+}
+
+.price-card-header h3,
+.pricing-card-header h3,
+.pricing-category-header h3 {
+    color: #f5dfad !important;
+}
+
+/* Price Card Body & Gold Prices */
+.price-card,
+.pricing-card,
+.pricing-category {
+    background-color: #fff5f9 !important;
+    border: 1.5px solid #d8b26e !important;
+}
+
+.price-item-name,
+.price-name {
+    color: #38081e !important;
+}
+
+.price-item-amount,
+.price-amount,
+.price {
+    color: #c90f5f !important;
+    font-weight: 700 !important;
+}
