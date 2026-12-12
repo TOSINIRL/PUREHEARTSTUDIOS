@@ -1,0 +1,198 @@
+/* =========================================
+   INTERACTIVE STYLE & PRICE ESTIMATOR
+   ========================================= */
+.estimator-section {
+    padding: 5rem 1.5rem;
+    background-color: #faf7f2;
+    border-top: 1px solid rgba(43, 27, 36, 0.08);
+}
+
+.estimator-container {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.estimator-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.estimator-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    color: #2b1b24;
+    margin-bottom: 0.5rem;
+}
+
+.estimator-header p {
+    color: #5c4b53;
+    font-size: 1rem;
+}
+
+.estimator-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    background: #ffffff;
+    border: 1px solid #e6dfd5;
+    border-radius: 20px;
+    padding: 1.75rem;
+    box-shadow: 0 12px 32px rgba(43, 27, 36, 0.06);
+}
+
+@media (min-width: 768px) {
+    .estimator-card {
+        grid-template-columns: 1.4fr 1fr;
+        padding: 2.25rem;
+    }
+}
+
+.est-group {
+    margin-bottom: 1.5rem;
+}
+
+.est-group:last-child {
+    margin-bottom: 0;
+}
+
+.est-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7c6a72;
+    margin-bottom: 0.75rem;
+}
+
+.est-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.est-pill {
+    background: #faf7f2;
+    border: 1px solid #dfd7cc;
+    color: #2b1b24;
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.18s ease,
+        color 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.est-pill:hover {
+    transform: translateY(-2px);
+    border-color: #b48a4e;
+}
+
+.est-pill:active {
+    transform: scale(0.94);
+}
+
+.est-pill.selected {
+    background: #2b1b24;
+    color: #faf7f2;
+    border-color: #2b1b24;
+}
+
+/* Right Summary Box */
+.estimator-summary {
+    background: #2b1b24;
+    color: #faf7f2;
+    border-radius: 16px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.summary-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #d4af7a;
+    margin-bottom: 0.4rem;
+}
+
+.summary-style-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    margin-bottom: 1.25rem;
+    color: #ffffff;
+}
+
+.summary-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 1rem;
+}
+
+.metric-label {
+    display: block;
+    font-size: 0.75rem;
+    color: #cbbec4;
+    margin-bottom: 0.25rem;
+}
+
+.metric-value {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #d4af7a;
+}
+
+.summary-breakdown {
+    font-size: 0.85rem;
+    color: #e2d8dc;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+}
+
+.est-book-btn {
+    width: 100%;
+    background: #d4af7a;
+    color: #2b1b24;
+    border: none;
+    border-radius: 999px;
+    padding: 0.9rem 1.25rem;
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.est-book-btn:hover {
+    background: #e0be8b;
+    transform: translateY(-2px);
+
+    /* Center Appointment Confirmation Icons Below Paragraph */
+    .confirmation-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1.5rem;
+    }
+
+    .confirmation-side-image.left {
+        display: none;
+    }
+
+    .confirmation-side-image.right {
+        position: static !important;
+        transform: none !important;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+    }
+}

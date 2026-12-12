@@ -1737,36 +1737,44 @@ button {
 .submit-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(212, 175, 98, 0.3);
-}/* ===== CUSTOM SEARCH BAR - LUXURY GOLD ===== */
+}
+
+/* ===== CUSTOM SEARCH BAR - LUXURY GOLD ===== */
 .custom-search-wrap {
-  background: #442b36;
-  border: 1px solid #ad8540;
-  transition: all 0.3s ease-in-out;
+    background: #442b36;
+    border: 1px solid #ad8540;
+    transition: all 0.3s ease-in-out;
 }
 
 .custom-search-wrap:focus-within {
-  border-color: #d4af62;
-  box-shadow: 0 0 10px rgba(212, 175, 98, 0.35);
-  transform: translateY(-1px);
-}.search-input-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 800px; /* Increased from 600px to make it wider */
-    }
+    border-color: #d4af62;
+    box-shadow: 0 0 10px rgba(212, 175, 98, 0.35);
+    transform: translateY(-1px);
+}
 
-    .search-input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 1.1rem 3rem 1.1rem 3.2rem; /* Increased padding for a taller, bulkier look */
-      font-size: 1.2rem; /* Increased text size from 1rem */
-      font-weight: bold;
-      border: 2px solid #d989a0;
-      border-radius: 35px; /* Slightly more rounded to match the larger size */
-      outline: none;
-      background: #ffffff;
-      box-shadow: 0 4px 12px rgba(86, 53, 65, 0.12);
-      transition: all 0.2s ease;
-    }
+.search-input-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    /* Increased from 600px to make it wider */
+}
+
+.search-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1.1rem 3rem 1.1rem 3.2rem;
+    /* Increased padding for a taller, bulkier look */
+    font-size: 1.2rem;
+    /* Increased text size from 1rem */
+    font-weight: bold;
+    border: 2px solid #d989a0;
+    border-radius: 35px;
+    /* Slightly more rounded to match the larger size */
+    outline: none;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(86, 53, 65, 0.12);
+    transition: all 0.2s ease;
+}
 
 @media (prefers-reduced-motion: reduce) {
     html {
@@ -2729,6 +2737,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .hero::before,
     .hero::after,
     .pricing-section::before {
@@ -2743,4 +2752,378 @@ body {
         opacity: 1;
         transform: none;
     }
+
+}
+
+/* =========================================
+   BEFORE YOUR APPOINTMENT: PREP & POLICIES
+   ========================================= */
+.prep-policies-section {
+    padding: 4.5rem 1.5rem;
+    background-color: #ffffff;
+    border-top: 1px solid rgba(43, 27, 36, 0.08);
+}
+
+.prep-container {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.prep-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.prep-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+    color: #2b1b24;
+    margin-bottom: 0.4rem;
+}
+
+.prep-header p {
+    color: #5c4b53;
+    font-size: 0.98rem;
+}
+
+.prep-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.prep-item {
+    background: #faf7f2;
+    border: 1px solid #e6dfd5;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+.prep-item[open] {
+    border-color: #b48a4e;
+}
+
+.prep-question {
+    list-style: none;
+    padding: 1.15rem 1.4rem;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #2b1b24;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.prep-question::-webkit-details-marker {
+    display: none;
+}
+
+.prep-question::after {
+    content: '+';
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: #b48a4e;
+    transition: transform 0.2s ease;
+}
+
+.prep-item[open] .prep-question::after {
+    content: '−';
+}
+
+.prep-answer {
+    padding: 0 1.4rem 1.25rem;
+    color: #4a3b42;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    border-top: 1px solid rgba(43, 27, 36, 0.06);
+    padding-top: 0.9rem;
+}
+
+/* Center & Align Confirmation Icons Dead-Center */
+.confirmation-side-image.right {
+    position: relative !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0.5rem auto 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1rem !important;
+}
+
+.confirmation-side-image.right>div,
+.confirmation-side-image.right>span {
+    position: static !important;
+    transform: none !important;
+    margin: 0 !important;
+}
+
+/* Force Appointment Confirmation Centered on Desktop & Mobile */
+.appointment-confirmation .confirmation-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    width: 100% !important;
+    max-width: 720px !important;
+    margin: 0 auto !important;
+}
+
+.appointment-confirmation .confirmation-side-image.left {
+    display: none !important;
+}
+
+/* Keep the Circle & Phone Graphic Intact and Dead-Center */
+.appointment-confirmation .confirmation-side-image.right {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 110px !important;
+    height: 90px !important;
+    margin: 1.5rem calc(50% - 10px) 0 calc(50% - 100px) !important;
+    display: block !important;
+}
+
+/* =========================================
+   CLIENT LOOKBOOK / SOCIAL FEED
+   ========================================= */
+.lookbook-section {
+    padding: 5rem 1.5rem;
+    background-color: #faf7f2;
+    border-top: 1px solid rgba(43, 27, 36, 0.08);
+}
+
+.lookbook-container {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.lookbook-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 2.5rem;
+}
+
+.lookbook-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #b48a4e;
+    margin-bottom: 0.5rem;
+}
+
+.lookbook-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    color: #2b1b24;
+    margin-bottom: 0.6rem;
+}
+
+.lookbook-header p {
+    color: #5c4b53;
+    font-size: 0.98rem;
+}
+
+.lookbook-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 2.25rem;
+}
+
+@media (min-width: 768px) {
+    .lookbook-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.35rem;
+    }
+}
+
+.lookbook-card {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 16px;
+    overflow: hidden;
+    display: block;
+    background: #2b1b24;
+    box-shadow: 0 8px 24px rgba(43, 27, 36, 0.08);
+}
+
+.lookbook-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lookbook-card:hover img {
+    transform: scale(1.06);
+}
+
+.lookbook-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(43, 27, 36, 0.88) 0%, rgba(43, 27, 36, 0.1) 55%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.25rem;
+    color: #faf7f2;
+    opacity: 0.95;
+    transition: opacity 0.25s ease;
+}
+
+.lookbook-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #d4af7a;
+    margin-bottom: 0.25rem;
+}
+
+.lookbook-caption {
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.lookbook-socials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.social-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.85rem 1.6rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.social-pill-btn.primary {
+    background: #2b1b24;
+    color: #faf7f2;
+}
+
+.social-pill-btn.primary:hover {
+    background: #3d2834;
+    transform: translateY(-2px);
+}
+
+.social-pill-btn.outline {
+    background: #ffffff;
+    color: #2b1b24;
+    border: 1px solid #d8cfc3;
+}
+
+.social-pill-btn.outline:hover {
+    border-color: #b48a4e;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   AFTERCARE & SCALP HEALTH MINI-GUIDE
+   ========================================= */
+.aftercare-section {
+    padding: 4.5rem 1.5rem;
+    background-color: #ffffff;
+    border-top: 1px solid rgba(43, 27, 36, 0.08);
+}
+
+.aftercare-container {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.aftercare-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 2.5rem;
+}
+
+.aftercare-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #b48a4e;
+    margin-bottom: 0.45rem;
+}
+
+.aftercare-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.85rem, 4vw, 2.6rem);
+    color: #2b1b24;
+    margin-bottom: 0.5rem;
+}
+
+.aftercare-header p {
+    color: #5c4b53;
+    font-size: 0.96rem;
+}
+
+.aftercare-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .aftercare-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+.aftercare-card {
+    background: #faf7f2;
+    border: 1px solid #e6dfd5;
+    border-radius: 18px;
+    padding: 1.75rem 1.5rem;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.aftercare-card:hover {
+    transform: translateY(-3px);
+    border-color: #b48a4e;
+}
+
+.aftercare-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #2b1b24;
+    color: #d4af7a;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.aftercare-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: #2b1b24;
+    margin-bottom: 0.6rem;
+}
+
+.aftercare-card p {
+    color: #4a3b42;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin: 0;
 }

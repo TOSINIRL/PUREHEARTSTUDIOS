@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<link rel="stylesheet" href="css/estimator.css">
 
 <head>
     <meta charset="UTF-8">
@@ -56,7 +57,8 @@
                 <span class="hero-line"><span>Meets <em>Artistry</em></span></span>
             </h1>
             <p class="hero-subtitle">Premium Natural Hair Care & Styling</p>
-            <a href="#booking" class="cta-button">Book Your Appointment <span class="button-arrow" aria-hidden="true">↗</span></a>
+            <a href="#booking" class="cta-button">Book Your Appointment <span class="button-arrow"
+                    aria-hidden="true">↗</span></a>
         </div>
         <div class="hero-footer">
             <p>TORONTO, ONTARIO<span>Natural hair. Personal artistry.</span></p>
@@ -67,11 +69,14 @@
     <div class="style-strip">
         <div class="style-strip-window">
             <div class="style-strip-track">
-                <span class="style-strip-group">Locs <i aria-hidden="true">✦</i> Braids <i aria-hidden="true">✦</i> Twists <i aria-hidden="true">✦</i> Your crown, your way <i aria-hidden="true">✦</i></span>
-                <span class="style-strip-group" aria-hidden="true">Locs <i>✦</i> Braids <i>✦</i> Twists <i>✦</i> Your crown, your way <i>✦</i></span>
+                <span class="style-strip-group">Locs <i aria-hidden="true">✦</i> Braids <i aria-hidden="true">✦</i>
+                    Twists <i aria-hidden="true">✦</i> Your crown, your way <i aria-hidden="true">✦</i></span>
+                <span class="style-strip-group" aria-hidden="true">Locs <i>✦</i> Braids <i>✦</i> Twists <i>✦</i> Your
+                    crown, your way <i>✦</i></span>
             </div>
         </div>
-        <button class="strip-toggle" type="button" aria-label="Pause moving service strip" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+        <button class="strip-toggle" type="button" aria-label="Pause moving service strip" aria-pressed="false"><span
+                aria-hidden="true">Ⅱ</span></button>
     </div>
 
     <!-- Services Section -->
@@ -316,6 +321,77 @@
             </div>
         </div>
     </section>
+    <!-- Interactive Style & Price Estimator -->
+    <section id="price-estimator" class="estimator-section">
+        <div class="estimator-container">
+            <div class="estimator-header">
+                <h2>Style &amp; Time Estimator</h2>
+                <p>Select your desired protective style and add-ons to preview your estimated investment and chair time.
+                </p>
+            </div>
+
+            <div class="estimator-card">
+                <div>
+                    <div class="est-group">
+                        <span class="est-label">1. Choose Your Style</span>
+                        <div class="est-pills">
+                            <button type="button" class="est-pill selected" data-type="service"
+                                data-value="Loc Retwist">Loc Retwist</button>
+                            <button type="button" class="est-pill" data-type="service" data-value="Starter Locs">Starter
+                                Locs</button>
+                            <button type="button" class="est-pill" data-type="service"
+                                data-value="Twists">Twists</button>
+                            <button type="button" class="est-pill" data-type="service" data-value="Single Braids">Single
+                                Braids</button>
+                            <button type="button" class="est-pill" data-type="service"
+                                data-value="Straight Back Cornrows">Straight Back Cornrows</button>
+                            <button type="button" class="est-pill" data-type="service"
+                                data-value="Cornrows with Design">Cornrows with Design</button>
+                            <button type="button" class="est-pill" data-type="service" data-value="Short Braids">Short
+                                Braids</button>
+                            <button type="button" class="est-pill" data-type="service" data-value="Medium Braids">Medium
+                                Braids</button>
+                            <button type="button" class="est-pill" data-type="service" data-value="Long Braids">Long
+                                Braids</button>
+                        </div>
+                    </div>
+
+                    <div class="est-group">
+                        <span class="est-label">2. Optional Add-Ons</span>
+                        <div class="est-pills">
+                            <button type="button" class="est-pill" data-type="addon" data-value="Wash & Blow-Dry"
+                                data-price="25">Wash &amp; Blow-Dry (+$25)</button>
+                            <button type="button" class="est-pill" data-type="addon" data-value="Braiding Hair Included"
+                                data-price="30">Braiding Hair Included (+$30)</button>
+                            <button type="button" class="est-pill" data-type="addon" data-value="Boho Curls"
+                                data-price="35">Boho Curls (+$35)</button>
+                            <button type="button" class="est-pill" data-type="addon" data-value="Loc Detox"
+                                data-price="40">ACV Loc Detox (+$40)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="estimator-summary">
+                    <div>
+                        <div class="summary-eyebrow">Your Estimate</div>
+                        <h3 id="est-selected-name" class="summary-style-title">Loc Retwist</h3>
+                        <div class="summary-metrics">
+                            <div>
+                                <span class="metric-label">Estimated Total</span>
+                                <span id="est-total-price" class="metric-value">$95 CAD</span>
+                            </div>
+                            <div>
+                                <span class="metric-label">Chair Time</span>
+                                <span id="est-total-time" class="metric-value">2 – 2.5 hrs</span>
+                            </div>
+                        </div>
+                        <p id="est-breakdown" class="summary-breakdown">Base Loc Retwist estimate.</p>
+                    </div>
+                    <button type="button" id="est-book-btn" class="est-book-btn">Book This Style →</button>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Booking Calendar Section -->
     <section id="booking" class="booking-calendar">
@@ -365,6 +441,52 @@
             </div>
         </div>
     </section>
+    <!-- Before Your Appointment: Prep & Policies -->
+    <section id="prep-policies" class="prep-policies-section">
+        <div class="prep-container">
+            <div class="prep-header">
+                <h2>Before Your Appointment</h2>
+                <p>Quick hair prep guidelines and studio policies to ensure a smooth session.</p>
+            </div>
+
+            <div class="prep-accordion">
+                <details class="prep-item" open>
+                    <summary class="prep-question">How should I prep my hair before arriving?</summary>
+                    <div class="prep-answer">
+                        Please arrive with your hair freshly washed, thoroughly detangled, and blow-dried straight with
+                        zero oils, heavy leave-ins, or edge control (unless you added a Wash &amp; Blow-Dry service to
+                        your booking).
+                    </div>
+                </details>
+
+                <details class="prep-item">
+                    <summary class="prep-question">Is braiding hair included in my service?</summary>
+                    <div class="prep-answer">
+                        Standard pre-stretched braiding hair (colors 1, 1B, 2, and 4) can be added to your appointment,
+                        or you may bring your preferred brand and custom color. For Boho/Goddess styles, please select
+                        the Boho add-on or message us ahead of time.
+                    </div>
+                </details>
+
+                <details class="prep-item">
+                    <summary class="prep-question">What is your deposit, late, and rescheduling policy?</summary>
+                    <div class="prep-answer">
+                        A non-refundable deposit secures your date and goes toward your final total. There is a
+                        15-minute grace period; arrivals after 15 minutes may incur a late fee or require rescheduling.
+                        Please give at least 48 hours' notice to reschedule.
+                    </div>
+                </details>
+
+                <details class="prep-item">
+                    <summary class="prep-question">When will I receive the studio address?</summary>
+                    <div class="prep-answer">
+                        You will receive an instant email confirmation after booking, followed by an automated email and
+                        text reminder with the exact Toronto studio address 24 hours before your appointment.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
 
     <!-- Appointment Confirmation Section -->
     <section class="appointment-confirmation">
@@ -372,7 +494,7 @@
             <div class="confirmation-wrapper">
                 <!-- Left decorative image -->
                 <div class="confirmation-side-image left">
-           
+
                 </div>
 
                 <!-- Center content -->
@@ -388,7 +510,7 @@
                             You will receive a confirmation email upon booking your appointment.
                         </p>
                         <p class="confirmation-reminder">
-                            Email & text reminders, that include address details, will be sent 48 hours before your
+                            Email & text reminders, that include address details, will be sent 24 hours before your
                             appointment.
                         </p>
                     </div>
@@ -399,13 +521,123 @@
                                 <span class="email-icon">✉</span>
                             </div>
                             <div class="icon-circle phone-icon-circle">
-                                <span class="phone-icon">📱</span>
+                                <span class="phone-icon">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#b48a4e"
+                                        stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                        <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                                    </svg>
+                                </span>
+
                             </div>
                         </div>
                     </div>
                 </div>
 
-                
+
+            </div>
+    </section>
+    <!-- Client Lookbook / Social Feed -->
+    <section id="lookbook" class="lookbook-section">
+        <div class="lookbook-container">
+            <div class="lookbook-header">
+                <span class="lookbook-eyebrow">@PUREHEARTEDSTUDIOZ</span>
+                <h2>Client Lookbook</h2>
+                <p>Fresh retwists, crisp parts, and protective styles straight from the Toronto studio chair.</p>
+            </div>
+
+            <div class="lookbook-grid">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="lookbook-card">
+                    <img src="assets/images/retwist_locs.jpg" alt="Fresh Loc Retwist at Pure Hearted Studioz"
+                        loading="lazy">
+                    <div class="lookbook-overlay">
+                        <span class="lookbook-tag">Loc Care</span>
+                        <span class="lookbook-caption">Clean parts &amp; fresh loc retwist</span>
+                    </div>
+                </a>
+
+                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="lookbook-card">
+                    <img src="assets/images/2_strand_twist.jpg" alt="Two-Strand Twists at Pure Hearted Studioz"
+                        loading="lazy">
+                    <div class="lookbook-overlay">
+                        <span class="lookbook-tag">Natural Styling</span>
+                        <span class="lookbook-caption">Defined two-strand twists</span>
+                    </div>
+                </a>
+
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="lookbook-card">
+                    <img src="assets/images/medium_braids.jpg" alt="Medium Knotless & Box Braids" loading="lazy">
+                    <div class="lookbook-overlay">
+                        <span class="lookbook-tag">Protective Braids</span>
+                        <span class="lookbook-caption">Medium braids with sleek finish</span>
+                    </div>
+                </a>
+
+                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="lookbook-card">
+                    <img src="assets/images/starter_locs.jpg" alt="Starter Locs Journey" loading="lazy">
+                    <div class="lookbook-overlay">
+                        <span class="lookbook-tag">Loc Journey</span>
+                        <span class="lookbook-caption">Precision starter locs foundation</span>
+                    </div>
+                </a>
+
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="lookbook-card">
+                    <img src="assets/images/straight_back.jpg" alt="Straight Back Cornrows" loading="lazy">
+                    <div class="lookbook-overlay">
+                        <span class="lookbook-tag">Stitch &amp; Cornrows</span>
+                        <span class="lookbook-caption">Neat straight-back cornrows</span>
+                    </div>
+                </a>
+
+                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="lookbook-card">
+                    <img src="assets/images/long_braids.jpg" alt="Long Protective Braids" loading="lazy">
+                    <div class="lookbook-overlay">
+                        <span class="lookbook-tag">Statement Length</span>
+                        <span class="lookbook-caption">Long waist-length braids</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="lookbook-socials">
+                <a href="https://www.instagram.com/pureheartedstudioz/" target="_blank" rel="noopener noreferrer"
+                    class="social-pill-btn primary">
+                    Follow on Instagram ↗
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Aftercare & Scalp Health Mini-Guide -->
+    <section id="aftercare-guide" class="aftercare-section">
+        <div class="aftercare-container">
+            <div class="aftercare-header">
+                <span class="aftercare-eyebrow">HEALTHY CROWN CARE</span>
+                <h2>Protective Style Aftercare</h2>
+                <p>Simple daily habits to keep your scalp nourished and your braids, twists, or locs looking fresh.</p>
+            </div>
+
+            <div class="aftercare-grid">
+                <article class="aftercare-card">
+                    <span class="aftercare-num">01</span>
+                    <h3>Wrap Every Night</h3>
+                    <p>Tie down your edges with a satin or silk scarf and sleep with a bonnet or satin pillowcase to
+                        prevent frizz, dryness, and tension on your hairline.</p>
+                </article>
+
+                <article class="aftercare-card">
+                    <span class="aftercare-num">02</span>
+                    <h3>Hydrate &amp; Oil Lightly</h3>
+                    <p>Mist your braids or locs lightly with water or leave-in spray 2–3 times a week, then seal your
+                        scalp with a lightweight natural oil to prevent buildup.</p>
+                </article>
+
+                <article class="aftercare-card">
+                    <span class="aftercare-num">03</span>
+                    <h3>Refresh on Schedule</h3>
+                    <p>Book a loc retwist every 4–6 weeks and take down braids or twists within 6–8 weeks so your
+                        natural hair stays strong and tangle-free.</p>
+                </article>
+            </div>
         </div>
     </section>
 
@@ -471,15 +703,16 @@
 
     <!-- Booking Modal -->
     <div id="bookingModal" class="modal" aria-hidden="true" inert>
-        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" aria-describedby="bookingDate" tabindex="-1">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="bookingTitle"
+            aria-describedby="bookingDate" tabindex="-1">
             <button type="button" class="close-modal" aria-label="Close booking dialog">&times;</button>
             <div class="modal-header">
                 <h2 id="bookingTitle">Complete Your Booking</h2>
                 <p id="bookingDate">Selected Date: <span id="selectedDateDisplay"></span></p>
             </div>
             <!-- Netlify Forms catches this post, so no email keys are needed. -->
-            <form id="bookingForm" class="booking-form" name="booking" method="POST"
-                data-netlify="true" netlify-honeypot="bot-field">
+            <form id="bookingForm" class="booking-form" name="booking" method="POST" data-netlify="true"
+                netlify-honeypot="bot-field">
                 <input type="hidden" name="form-name" value="booking">
                 <input type="hidden" name="date" id="bookingDateValue" value="">
                 <p class="form-honeypot" hidden>
@@ -535,6 +768,7 @@
     <script src="js/main.js"></script>
     <script src="js/motion.js"></script>
     <script src="js/service-picker.js"></script>
+    <script src="js/estimator.js"></script>
 </body>
 
 </html>
