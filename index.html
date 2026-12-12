@@ -793,7 +793,8 @@
                             <li data-value="Twists - $70">Twists — <strong>$70</strong></li>
                             <li data-value="Single Braids - $70+">Single Braids — <strong>$70+</strong></li>
                             <li data-value="Straight Back Cornrows - $16+">Straight Back Cornrows —
-                                <strong>$16+</strong></li>
+                                <strong>$16+</strong>
+                            </li>
                             <li data-value="Cornrows with Design - $16+">Cornrows with Design — <strong>$16+</strong>
                             </li>
                             <li data-value="Short Braids - $100+">Short Braids — <strong>$100+</strong></li>
@@ -807,6 +808,43 @@
             </form>
         </div>
     </div>
+    <script>
+        (function () {
+            var box = document.getElementById('phsCustomSelect');
+            var trigger = document.getElementById('customServiceTrigger');
+            var label = document.getElementById('customServiceLabel');
+            var hiddenInput = document.getElementById('serviceSelect');
+            if (!box || !trigger || !hiddenInput) return;
+
+            trigger.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var open = box.classList.toggle('is-open');
+                trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+
+            box.querySelectorAll('.phs-select-menu li').forEach(function (item) {
+                item.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    box.querySelectorAll('.phs-select-menu li').forEach(function (li) {
+                        li.classList.remove('is-selected');
+                    });
+                    item.classList.add('is-selected');
+                    hiddenInput.value = item.getAttribute('data-value');
+                    if (label) label.textContent = item.getAttribute('data-value');
+                    box.classList.remove('is-open');
+                    trigger.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!box.contains(e.target)) {
+                    box.classList.remove('is-open');
+                    trigger.setAttribute('aria-expanded', 'false');
+                }
+            });
+        })();
+    </script>
 
     <!-- Sticky Mobile Booking Status Bar -->
     <div class="mobile-sticky-book is-hidden" id="mobile-sticky-bar">

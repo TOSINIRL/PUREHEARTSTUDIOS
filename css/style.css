@@ -4243,3 +4243,8 @@ section>.submit-btn:not(#bookingForm .submit-btn),
 .phs-select-menu li.is-selected strong {
     color: #f5dfad !important;
 }
+
+/* Allow Custom Service Dropdown to Extend Cleanly Inside Booking Modal */
+#bookingModal .modal-content {
+    overflow: visible !important;
+}
