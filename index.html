@@ -810,39 +810,113 @@
     </div>
     <script>
         (function () {
+            var modal = document.getElementById('bookingModal');
+            var form = document.getElementById('bookingForm');
+            var stickyBar = document.getElementById('mobile-sticky-bar');
+            var stickyBtn = document.getElementById('mobile-sticky-btn');
+            var stickyTitle = document.getElementById('sticky-bar-title');
+            var stickySubtitle = document.getElementById('sticky-bar-subtitle');
+
             var box = document.getElementById('phsCustomSelect');
             var trigger = document.getElementById('customServiceTrigger');
             var label = document.getElementById('customServiceLabel');
             var hiddenInput = document.getElementById('serviceSelect');
-            if (!box || !trigger || !hiddenInput) return;
 
-            trigger.addEventListener('click', function (e) {
-                e.preventDefault();
-                e.stopPropagation();
-                var open = box.classList.toggle('is-open');
-                trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-            });
+            var nameInput = document.getElementById('clientName');
+            var emailInput = document.getElementById('clientEmail');
+            var phoneInput = document.getElementById('clientPhone');
+            var isConfirmed = false;
 
-            box.querySelectorAll('.phs-select-menu li').forEach(function (item) {
-                item.addEventListener('click', function (e) {
-                    e.stopPropagation();
-                    box.querySelectorAll('.phs-select-menu li').forEach(function (li) {
-                        li.classList.remove('is-selected');
-                    });
-                    item.classList.add('is-selected');
-                    hiddenInput.value = item.getAttribute('data-value');
-                    if (label) label.textContent = item.getAttribute('data-value');
-                    box.classList.remove('is-open');
-                    trigger.setAttribute('aria-expanded', 'false');
-                });
-            });
+            function checkFormReady() {
+                if (!stickyBtn || isConfirmed) return;
+                var ready = nameInput && nameInput.value.trim() !== '' &&
+                    emailInput && emailInput.value.trim() !== '' &&
+                    phoneInput && phoneInput.value.trim() !== '' &&
+                    hiddenInput && hiddenInput.value.trim() !== '';
 
-            document.addEventListener('click', function (e) {
-                if (!box.contains(e.target)) {
-                    box.classList.remove('is-open');
-                    trigger.setAttribute('aria-expanded', 'false');
+                if (ready) {
+                    stickyBtn.disabled = false;
+                    stickyBtn.classList.remove('is-locked');
+                    stickyBtn.classList.add('is-unlocked');
+                    stickyBtn.textContent = 'Confirm Booking ✓';
+                    if (stickyTitle) stickyTitle.textContent = hiddenInput.value;
+                    if (stickySubtitle) stickySubtitle.textContent = 'Tap gold button to confirm appointment';
+                } else {
+                    stickyBtn.disabled = true;
+                    stickyBtn.classList.add('is-locked');
+                    stickyBtn.classList.remove('is-unlocked');
+                    stickyBtn.textContent = 'Complete Form Above';
+                    if (stickyTitle) stickyTitle.textContent = 'Pure Hearted Studioz';
+                    if (stickySubtitle) stickySubtitle.textContent = 'Fill in your details & style to unlock';
                 }
+            }
+
+            if (modal && stickyBar) {
+                var observer = new MutationObserver(function () {
+                    var isOpen = modal.style.display === 'block' || modal.style.display === 'flex' || modal.classList.contains('active');
+                    if (isOpen && !isConfirmed) {
+                        stickyBar.classList.remove('is-hidden');
+                        stickyBar.classList.add('is-revealed');
+                        checkFormReady();
+                    } else if (!isOpen && !isConfirmed) {
+                        stickyBar.classList.add('is-hidden');
+                        stickyBar.classList.remove('is-revealed');
+                    }
+                });
+                observer.observe(modal, { attributes: true, attributeFilter: ['style', 'class'] });
+            }
+
+            [nameInput, emailInput, phoneInput].forEach(function (el) {
+                if (el) el.addEventListener('input', checkFormReady);
             });
+
+            if (box && trigger && hiddenInput) {
+                trigger.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    var open = box.classList.toggle('is-open');
+                    trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+                });
+
+                box.querySelectorAll('.phs-select-menu li').forEach(function (item) {
+                    item.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        box.querySelectorAll('.phs-select-menu li').forEach(function (li) {
+                            li.classList.remove('is-selected');
+                        });
+                        item.classList.add('is-selected');
+                        hiddenInput.value = item.getAttribute('data-value');
+                        if (label) label.textContent = item.getAttribute('data-value');
+                        box.classList.remove('is-open');
+                        trigger.setAttribute('aria-expanded', 'false');
+                        checkFormReady();
+                    });
+                });
+
+                document.addEventListener('click', function (e) {
+                    if (!box.contains(e.target)) {
+                        box.classList.remove('is-open');
+                        trigger.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+
+            if (stickyBtn && form) {
+                stickyBtn.addEventListener('click', function () {
+                    if (stickyBtn.disabled) return;
+                    if (!isConfirmed) {
+                        isConfirmed = true;
+                        var dateText = document.getElementById('selectedDateDisplay')?.textContent?.trim() || 'Your Selected Date';
+                        if (stickyTitle) stickyTitle.textContent = 'Confirmed: ' + hiddenInput.value;
+                        if (stickySubtitle) stickySubtitle.textContent = dateText + ' • Appointment Saved';
+                        stickyBtn.textContent = 'Booking Confirmed ✓';
+                        form.requestSubmit ? form.requestSubmit() : form.submit();
+                    } else {
+                        var confirmSection = document.querySelector('.appointment-confirmation, #prep-policies');
+                        if (confirmSection) confirmSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            }
         })();
     </script>
 
