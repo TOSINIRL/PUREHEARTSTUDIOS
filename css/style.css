@@ -4137,3 +4137,109 @@ section>.submit-btn:not(#bookingForm .submit-btn),
 .confirmation-side-image {
     display: none !important;
 }
+
+/* =========================================
+   CUSTOM HOT-PINK & GOLD SERVICE DROPDOWN (ANIMATED)
+   ========================================= */
+.phs-custom-select {
+    position: relative !important;
+    width: 100% !important;
+}
+
+.phs-select-trigger {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    width: 100% !important;
+    padding: 0.85rem 1.1rem !important;
+    background: #fff5f9 !important;
+    border: 1.5px solid #d8b26e !important;
+    border-radius: 12px !important;
+    color: #38081e !important;
+    font-family: inherit !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    cursor: pointer !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease !important;
+}
+
+.phs-select-trigger:hover,
+.phs-custom-select.is-open .phs-select-trigger {
+    border-color: #ff2a85 !important;
+    box-shadow: 0 0 0 3px rgba(255, 42, 133, 0.18) !important;
+}
+
+.phs-select-arrow {
+    color: #c90f5f !important;
+    font-size: 1.15rem !important;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.phs-custom-select.is-open .phs-select-arrow {
+    transform: rotate(180deg) !important;
+}
+
+/* Smooth Dropdown Reveal Animation */
+.phs-select-menu {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: calc(100% + 8px) !important;
+    z-index: 1005 !important;
+    max-height: 230px !important;
+    overflow-y: auto !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0.45rem !important;
+    background: linear-gradient(180deg, #fff5f9 0%, #ffffff 100%) !important;
+    border: 1.5px solid #d8b26e !important;
+    border-radius: 14px !important;
+    box-shadow: 0 16px 36px rgba(56, 8, 30, 0.28) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(-10px) scale(0.97) !important;
+    transform-origin: top center !important;
+    pointer-events: none !important;
+    transition: opacity 0.24s ease,
+        visibility 0.24s ease,
+        transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.phs-custom-select.is-open .phs-select-menu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) scale(1) !important;
+    pointer-events: auto !important;
+}
+
+.phs-select-menu li {
+    padding: 0.7rem 0.95rem !important;
+    border-radius: 10px !important;
+    color: #38081e !important;
+    font-size: 0.92rem !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease !important;
+}
+
+.phs-select-menu li strong {
+    color: #c90f5f !important;
+    font-weight: 700 !important;
+}
+
+.phs-select-menu li:hover,
+.phs-select-menu li.is-selected {
+    background: linear-gradient(135deg, #ff2a85 0%, #c90f5f 100%) !important;
+    color: #ffffff !important;
+    transform: translateX(3px) !important;
+}
+
+.phs-select-menu li:hover strong,
+.phs-select-menu li.is-selected strong {
+    color: #f5dfad !important;
+}
