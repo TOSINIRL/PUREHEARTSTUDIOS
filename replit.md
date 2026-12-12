@@ -21,13 +21,14 @@ for browser setup elsewhere, coverage, and failure reports.
 
 ## Existing booking limitations
 
-The site can be previewed without credentials. Email delivery is not configured:
-`index.html` contains `YOUR_PUBLIC_KEY`, and `js/main.js` contains
-`YOUR_SERVICE_ID` and `YOUR_TEMPLATE_ID`. These must be connected to the owner's
-EmailJS service and matching template before booking emails will work.
-Never put private service credentials in browser code.
+The site can be previewed without credentials. Bookings go through Netlify
+Forms: the form in `index.html` is named `booking` and `js/main.js` posts the
+form body to `/`. No keys sit in the browser code. After deploying on Netlify,
+add a form notification for `info@pureheartedstudioz.com` in the Netlify Forms
+settings, or requests are stored on Netlify without an email.
 
-The booking calendar is hardcoded in `index.html`, including its dates and
-availability; it is not connected to a scheduling service. Review and update it
-before accepting real appointments. Fonts and the EmailJS browser library load
-from external CDNs.
+The booking calendar is built in `js/main.js`. It opens on the current month and
+allows the next three months (`MONTHS_AHEAD`). Every day is marked available
+except past days and 24-26 December; it is not connected to a scheduling
+service. Review it before accepting real appointments. Fonts and the EmailJS
+browser library load from external CDNs.

@@ -47,10 +47,16 @@ setup, then use `npm run test:smoke`.
 
 ## Important before accepting real bookings
 
-- EmailJS is **not configured**: its public key, service ID, and template ID
-  are still placeholders. Uploading the site does not enable email delivery.
-- The calendar is still hardcoded to **December 2025**. It does not represent
-  current or live appointment availability.
+- Booking requests use **Netlify Forms**, so there are no keys in the site.
+  The form is named `booking`. After the first deploy, open the site in Netlify,
+  go to Forms, open `booking`, and add a form notification for
+  `info@pureheartedstudioz.com`. Until that step is done, requests are stored in
+  the Netlify Forms list but no email is sent.
+- Netlify Forms only works on a Netlify site. The local preview and any other
+  host will show "Failed to send. Try again." for a test booking.
+- The calendar opens on the current month and lets people browse the next
+  three months. Days are marked available by a simple rule (not past days, not
+  24-26 December), so it does not represent live appointment availability.
 - Booking confirmation and reminder wording is existing website content, not
   proof that those services are connected.
 - Never commit private keys or credentials to GitHub or place them in browser

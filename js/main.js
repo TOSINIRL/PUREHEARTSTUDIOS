@@ -126,6 +126,8 @@ const calendarGrid = document.querySelector('.calendar-grid');
 const calendarMonthHeading = document.querySelector('.calendar-month');
 const previousMonthButton = document.querySelector('.calendar-nav.prev');
 const nextMonthButton = document.querySelector('.calendar-nav.next');
+// How many months past the current one the calendar lets people browse.
+const MONTHS_AHEAD = 3;
 let visibleMonth = new Date();
 visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), 1);
 let selectedCalendarDate = '';
@@ -241,6 +243,7 @@ function renderCalendar() {
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    const lastMonth = new Date(today.getFullYear(), today.getMonth() + MONTHS_AHEAD, 1);
     const year = visibleMonth.getFullYear();
     const month = visibleMonth.getMonth();
     const weekdayHeadings = Array.from(calendarGrid.querySelectorAll('.calendar-day-name'));
@@ -252,6 +255,7 @@ function renderCalendar() {
         month: 'long', year: 'numeric'
     });
     previousMonthButton.disabled = visibleMonth.getTime() <= currentMonth.getTime();
+    nextMonthButton.disabled = visibleMonth.getTime() >= lastMonth.getTime();
 
     for (let index = 0; index < leadingDays; index += 1) {
         const emptyCell = document.createElement('div');
@@ -314,6 +318,7 @@ previousMonthButton.addEventListener('click', () => {
 });
 
 nextMonthButton.addEventListener('click', () => {
+    if (nextMonthButton.disabled) return;
     visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 1);
     renderCalendar();
 });
@@ -341,27 +346,20 @@ bookingForm.addEventListener('submit', (e) => {
     submitBtn.textContent = 'Sending...';
     submitBtn.disabled = true;
 
-    // Get form data
-    const formData = new FormData(bookingForm);
-    const bookingData = Object.fromEntries(formData.entries());
-    bookingData.date = selectedDateDisplay.textContent;
+    // Put the chosen day into the hidden field so Netlify receives it.
+    const dateField = bookingForm.querySelector('#bookingDateValue');
+    if (dateField) dateField.value = selectedDateDisplay.textContent;
 
-    // Prepare template parameters
-    // These names must match the variables in your EmailJS email template
-    const templateParams = {
-        to_name: "PureHearted Studioz",
-        from_name: bookingData.name,
-        from_email: bookingData.email,
-        service: bookingData.service,
-        date: bookingData.date,
-        time: bookingData.time,
-        message: `New booking request for ${bookingData.service} on ${bookingData.date} at ${bookingData.time}`
-    };
+    // Netlify Forms takes a normal form post, so the form body is sent as is.
+    const body = new URLSearchParams(new FormData(bookingForm)).toString();
 
-    // Send email using EmailJS
-    // Replace 'YOUR_SERVICE_ID' and 'YOUR_TEMPLATE_ID' with actual IDs from EmailJS dashboard
-    emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
-        .then(function () {
+    fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body
+    })
+        .then(function (response) {
+            if (!response.ok) throw new Error(`Form post failed: ${response.status}`);
             console.log('SUCCESS!');
 
             // Show success message

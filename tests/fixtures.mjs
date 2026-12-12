@@ -25,24 +25,20 @@ export const test = base.extend({
     context.on('page', page => {
       page.on('pageerror', error => errors.push(error.message));
     });
-    await context.exposeBinding('__recordSmokeEmail', (_, args) => {
-      emailCalls.push(args);
-      if (expectedEmailCalls > 0) return emailStub.record(args);
-      throw new Error('Email delivery is disabled in smoke tests');
-    });
     await context.route('**/*', async route => {
       const request = route.request();
       const url = new URL(request.url());
-      if (url.href === 'https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js') {
-        await route.fulfill({
-          contentType: 'text/javascript',
-          body: `window.emailjs = {
-            init() {},
-            async send(...args) {
-              return window.__recordSmokeEmail(args);
-            }
-          };`,
-        });
+      // The booking form posts to the site root, the way Netlify Forms expects.
+      if (url.origin === new URL(baseURL).origin && request.method() === 'POST' &&
+          ['/', '/index.html'].includes(url.pathname)) {
+        const payload = Object.fromEntries(new URLSearchParams(request.postData() || ''));
+        emailCalls.push(payload);
+        if (expectedEmailCalls === 0) {
+          await route.abort('blockedbyclient');
+          return;
+        }
+        await emailStub.record(payload);
+        await route.fulfill({ status: 200, contentType: 'text/html', body: 'ok' });
       } else if (url.hostname === 'fonts.googleapis.com') {
         // Stable offline fallback fonts; never depend on a third-party CDN.
         await route.fulfill({ contentType: 'text/css', body: '' });

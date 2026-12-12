@@ -191,8 +191,9 @@ test.describe('Booking keyboard controls with stubbed delivery', () => {
     await expect.poll(() => emailStub.calls.length).toBe(1);
     await expect(submit).toBeDisabled();
     await expect(submit).toHaveText('Sending...');
-    expect(emailStub.calls[0][2]).toMatchObject({
-      from_email: 'keyboard-test@example.invalid',
+    expect(emailStub.calls[0]).toMatchObject({
+      'form-name': 'booking',
+      email: 'keyboard-test@example.invalid',
       date: dateLabel(dates.eighth),
     });
     await service.focus();
