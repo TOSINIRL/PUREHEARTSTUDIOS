@@ -19,6 +19,94 @@
 </head>
 
 <body>
+    <!-- Uno-Style Sideways Card Shuffle Preloader -->
+    <div id="phs-preloader" class="phs-preloader" aria-hidden="true">
+        <div class="phs-deck-stage">
+            <!-- Card 1: Braids -->
+            <div class="phs-uno-card card-1">
+                <span class="card-corner top">✦</span>
+                <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                    <path d="M18 8C24 14 30 14 24 22C18 30 30 30 24 38" stroke="#f5dfad" stroke-width="2.5"
+                        stroke-linecap="round" />
+                    <path d="M30 8C24 14 18 14 24 22C30 30 18 30 24 38" stroke="#ffffff" stroke-width="2.5"
+                        stroke-linecap="round" />
+                </svg>
+                <span class="card-style-name">BRAIDS</span>
+                <span class="card-corner bottom">✦</span>
+            </div>
+
+            <!-- Card 2: Locs -->
+            <div class="phs-uno-card card-2">
+                <span class="card-corner top">✦</span>
+                <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                    <path d="M16 10V38M24 8V40M32 10V38" stroke="#f5dfad" stroke-width="3" stroke-linecap="round"
+                        stroke-dasharray="4 4" />
+                </svg>
+                <span class="card-style-name">LOCS</span>
+                <span class="card-corner bottom">✦</span>
+            </div>
+
+            <!-- Card 3: Twists -->
+            <div class="phs-uno-card card-3">
+                <span class="card-corner top">✦</span>
+                <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                    <path d="M20 8C28 13 28 19 20 24C12 29 12 35 20 40" stroke="#ffffff" stroke-width="2.5"
+                        stroke-linecap="round" />
+                    <path d="M28 8C20 13 20 19 28 24C36 29 36 35 28 40" stroke="#f5dfad" stroke-width="2.5"
+                        stroke-linecap="round" />
+                </svg>
+                <span class="card-style-name">TWISTS</span>
+                <span class="card-corner bottom">✦</span>
+            </div>
+
+            <!-- Card 4: Cornrows -->
+            <div class="phs-uno-card card-4">
+                <span class="card-corner top">✦</span>
+                <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                    <path d="M14 12C18 20 18 28 14 36M24 10C28 20 28 28 24 38M34 12C38 20 38 28 34 36" stroke="#f5dfad"
+                        stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+                <span class="card-style-name">CORNROWS</span>
+                <span class="card-corner bottom">✦</span>
+            </div>
+            <!-- Card 5: Starter Locs -->
+            <div class="phs-uno-card card-5">
+                <span class="card-corner top">✦</span>
+                <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                    <path d="M16 14C16 11 20 11 20 14V36M24 12C24 9 28 9 28 12V38M32 14C32 11 36 11 36 14V36"
+                        stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+                <span class="card-style-name">STARTER LOCS</span>
+                <span class="card-corner bottom">✦</span>
+            </div>
+
+            <!-- Card 6: Single Braids -->
+            <div class="phs-uno-card card-6">
+                <span class="card-corner top">✦</span>
+                <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                    <path d="M15 9L19 15L15 21L19 27L15 33L19 39M29 9L33 15L29 21L33 27L29 33L33 39" stroke="#f5dfad"
+                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="card-style-name">SINGLES</span>
+                <span class="card-corner bottom">✦</span>
+            </div>
+
+            <!-- Card 7: Boho / Long Braids -->
+            <div class="phs-uno-card card-7">
+                <span class="card-corner top">✦</span>
+                <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                    <path d="M18 8V38M30 8V38" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M18 18C12 20 12 25 17 26M30 22C36 24 36 29 31 30" stroke="#f5dfad" stroke-width="2.2"
+                        stroke-linecap="round" />
+                </svg>
+                <span class="card-style-name">BOHO BRAIDS</span>
+                <span class="card-corner bottom">✦</span>
+            </div>
+
+        </div>
+        <p class="phs-loader-brand">PURE HEARTED STUDIOZ</p>
+    </div>
+
     <div class="reading-progress" aria-hidden="true"></div>
     <!-- Navigation -->
     <nav class="navbar">
@@ -630,223 +718,64 @@
                 <button type="button" class="lookbook-filter-btn" data-filter="twists-cornrows">Twists &amp;
                     Cornrows</button>
             </div>
-
             <div class="lookbook-grid">
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="lookbook-card">
+                <div data-category="locs" class="lookbook-card">
                     <img src="assets/images/retwist_locs.jpg" alt="Fresh Loc Retwist at Pure Hearted Studioz"
                         loading="lazy">
                     <div class="lookbook-overlay">
                         <span class="lookbook-tag">Loc Care</span>
                         <span class="lookbook-caption">Clean parts &amp; fresh loc retwist</span>
                     </div>
-                </a>
+                </div>
 
-                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="lookbook-card">
+                <div data-category="twists-cornrows" class="lookbook-card">
                     <img src="assets/images/2_strand_twist.jpg" alt="Two-Strand Twists at Pure Hearted Studioz"
                         loading="lazy">
                     <div class="lookbook-overlay">
                         <span class="lookbook-tag">Natural Styling</span>
                         <span class="lookbook-caption">Defined two-strand twists</span>
                     </div>
-                </a>
+                </div>
 
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="lookbook-card">
+                <div data-category="braids" class="lookbook-card">
                     <img src="assets/images/medium_braids.jpg" alt="Medium Knotless & Box Braids" loading="lazy">
                     <div class="lookbook-overlay">
                         <span class="lookbook-tag">Protective Braids</span>
                         <span class="lookbook-caption">Medium braids with sleek finish</span>
                     </div>
-                </a>
+                </div>
 
-                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="lookbook-card">
+                <div data-category="locs" class="lookbook-card">
                     <img src="assets/images/starter_locs.jpg" alt="Starter Locs Journey" loading="lazy">
                     <div class="lookbook-overlay">
                         <span class="lookbook-tag">Loc Journey</span>
                         <span class="lookbook-caption">Precision starter locs foundation</span>
                     </div>
-                </a>
+                </div>
 
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="lookbook-card">
+                <div data-category="twists-cornrows" class="lookbook-card">
                     <img src="assets/images/straight_back.jpg" alt="Straight Back Cornrows" loading="lazy">
                     <div class="lookbook-overlay">
                         <span class="lookbook-tag">Stitch &amp; Cornrows</span>
                         <span class="lookbook-caption">Neat straight-back cornrows</span>
                     </div>
-                </a>
+                </div>
 
-                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="lookbook-card">
+                <div data-category="braids" class="lookbook-card">
                     <img src="assets/images/long_braids.jpg" alt="Long Protective Braids" loading="lazy">
                     <div class="lookbook-overlay">
                         <span class="lookbook-tag">Statement Length</span>
                         <span class="lookbook-caption">Long waist-length braids</span>
                     </div>
-                </a>
-            </div>
-
-            <div class="lookbook-socials">
-                <a href="https://www.instagram.com/pureheartedstudioz/" target="_blank" rel="noopener noreferrer"
-                    class="social-pill-btn primary">
-                    Follow on Instagram ↗
-                </a>
-            </div>
-        </div>
-    </section>
-    <!-- Aftercare & Scalp Health Mini-Guide -->
-    <section id="aftercare-guide" class="aftercare-section">
-        <div class="aftercare-container">
-            <div class="aftercare-header">
-                <span class="aftercare-eyebrow">HEALTHY CROWN CARE</span>
-                <h2>Protective Style Aftercare</h2>
-                <p>Simple daily habits to keep your scalp nourished and your braids, twists, or locs looking fresh.</p>
-            </div>
-
-            <div class="aftercare-grid">
-                <article class="aftercare-card">
-                    <span class="aftercare-num">01</span>
-                    <h3>Wrap Every Night</h3>
-                    <p>Tie down your edges with a satin or silk scarf and sleep with a bonnet or satin pillowcase to
-                        prevent frizz, dryness, and tension on your hairline.</p>
-                </article>
-
-                <article class="aftercare-card">
-                    <span class="aftercare-num">02</span>
-                    <h3>Hydrate &amp; Oil Lightly</h3>
-                    <p>Mist your braids or locs lightly with water or leave-in spray 2–3 times a week, then seal your
-                        scalp with a lightweight natural oil to prevent buildup.</p>
-                </article>
-
-                <article class="aftercare-card">
-                    <span class="aftercare-num">03</span>
-                    <h3>Refresh on Schedule</h3>
-                    <p>Book a loc retwist every 4–6 weeks and take down braids or twists within 6–8 weeks so your
-                        natural hair stays strong and tangle-free.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-header">
-                <h2>Get In Touch</h2>
-                <p>Ready to transform your hair? Contact us to book your appointment</p>
-            </div>
-
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">📞</div>
-                        <div class="contact-details">
-                            <h3>Phone</h3>
-                            <p><a href="tel:+14164297564">(416) 429-7564</a></p>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="contact-icon">✉️</div>
-                        <div class="contact-details">
-                            <h3>Email</h3>
-                            <p><a href="mailto:info@pureheartedstudioz.com">info@pureheartedstudioz.com</a></p>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="contact-icon">📍</div>
-                        <div class="contact-details">
-                            <h3>Location</h3>
-                            <p>25 MUTUAL STREET, TORONTO ONTARIO</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="social-media">
-                    <h3>Follow Us</h3>
-                    <div class="social-links">
-                        <a href="https://instagram.com/pureheartedstudioz" target="_blank"
-                            class="social-link instagram">
-                            <span>Instagram</span>
-                        </a>
-
-                        <a href="https://tiktok.com/@pureheartedstudioz" target="_blank" class="social-link tiktok">
-                            <span>TikTok</span>
-                        </a>
-                    </div>
                 </div>
             </div>
         </div>
     </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 PureHeartedStudio. All rights reserved.</p>
-            <p>Premium Natural Hair Care & Styling</p>
-        </div>
-    </footer>
-
-    <!-- Booking Modal -->
-    <div id="bookingModal" class="modal" aria-hidden="true" inert>
-        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="bookingTitle"
-            aria-describedby="bookingDate" tabindex="-1">
-            <button type="button" class="close-modal" aria-label="Close booking dialog">&times;</button>
-            <div class="modal-header">
-                <h2 id="bookingTitle">Complete Your Booking</h2>
-                <p id="bookingDate">Selected Date: <span id="selectedDateDisplay"></span></p>
-            </div>
-            <!-- Netlify Forms catches this post, so no email keys are needed. -->
-            <form id="bookingForm" class="booking-form" name="booking" method="POST" data-netlify="true"
-                netlify-honeypot="bot-field">
-                <input type="hidden" name="form-name" value="booking">
-                <input type="hidden" name="date" id="bookingDateValue" value="">
-                <p class="form-honeypot" hidden>
-                    <label>Do not fill this out: <input name="bot-field"></label>
-                </p>
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
-                </div>
-                <div class="form-group">
-                    <label for="time">Preferred Time</label>
-                    <select id="time" name="time" required>
-                        <option value="">Select a time</option>
-                        <option value="10:00 AM">10:00 AM</option>
-                        <option value="11:00 AM">11:00 AM</option>
-                        <option value="12:00 PM">12:00 PM</option>
-                        <option value="1:00 PM">1:00 PM</option>
-                        <option value="2:00 PM">2:00 PM</option>
-                        <option value="3:00 PM">3:00 PM</option>
-                        <option value="4:00 PM">4:00 PM</option>
-                        <option value="5:00 PM">5:00 PM</option>
-                        <option value="6:00 PM">6:00 PM</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="name">Full Name</label>
-                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
-                </div>
-                <div class="form-group">
-                    <label for="service">Service</label>
-                    <select id="service" name="service" required>
-                        <option value="">Select a service</option>
-                        <option value="retwist">Loc Retwist</option>
-                        <option value="box_braids">Single Braids</option>
-
-                        <option value="starter">Starter Locs</option>
-                        <option value="cornrows">Cornrows with Design</option>
-                        <option value="straight_back">Straight Back Cornrows</option>
-                        <option value="twist">Twists</option>
-                        <option value="long_braids">Long Braids</option>
-                        <option value="medium_braids">Medium Braids</option>
-                        <option value="short_braids">Short Braids</option>
-
-
-
-                    </select>
-                </div>
-                <button type="submit" class="submit-btn">Confirm Booking</button>
-            </form>
-        </div>
+    </select>
+    </div>
+    <button type="submit" class="submit-btn">Confirm Booking</button>
+    </form>
+    </div>
     </div>
     <!-- Sticky Mobile Booking Status Bar -->
     <div class="mobile-sticky-book is-hidden" id="mobile-sticky-bar">
