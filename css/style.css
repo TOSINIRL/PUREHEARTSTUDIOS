@@ -3290,3 +3290,619 @@ footer h3,
     color: #c90f5f !important;
     font-weight: 700 !important;
 }
+
+/* =========================================
+   NONSTOP MARQUEE BANNER (NO PAUSE BUTTON)
+   ========================================= */
+/* Hide the pause/play button on the right */
+.marquee-pause,
+.marquee-toggle,
+.banner-pause,
+.ticker-pause,
+[class*="marquee"] button,
+[class*="ticker"] button {
+    display: none !important;
+}
+
+/* Keep the text scrolling continuously even on hover/focus */
+.marquee-track,
+.marquee-content,
+.ticker-track,
+[class*="marquee"]>div,
+[class*="ticker"]>div {
+    animation-play-state: running !important;
+}
+
+/* Target the exact banner right below Hero */
+.hero+section button,
+.hero+div button {
+    display: none !important;
+}
+
+.hero+section *,
+.hero+div * {
+    animation-play-state: running !important;
+}
+
+/* =========================================
+   STICKY MOBILE "BOOK NOW" BAR
+   ========================================= */
+.mobile-sticky-book {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 998;
+    background: linear-gradient(135deg, #ff2a85 0%, #b80b54 100%);
+    border-top: 1.5px solid #d8b26e;
+    padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    box-shadow: 0 -6px 20px rgba(43, 10, 25, 0.22);
+}
+
+.mobile-sticky-text {
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.mobile-sticky-text span {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: #f5dfad;
+}
+
+.mobile-sticky-btn {
+    background: linear-gradient(135deg, #ebd096 0%, #c99e52 100%);
+    color: #2b0717;
+    border: 1px solid #f5dfad;
+    border-radius: 999px;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Give page footer extra breathing room on mobile so bar doesn't cover text */
+@media (max-width: 767px) {
+    body {
+        padding-bottom: 4.5rem;
+    }
+}
+
+/* Hide on Desktop */
+@media (min-width: 768px) {
+    .mobile-sticky-book {
+        display: none !important;
+    }
+}
+
+/* =========================================
+   STICKY BAR LOCKED & UNLOCKED ANIMATIONS
+   ========================================= */
+.mobile-sticky-btn {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.mobile-sticky-btn.is-locked {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: rgba(255, 255, 255, 0.65) !important;
+    border: 1px solid rgba(245, 223, 173, 0.35) !important;
+    box-shadow: none !important;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+@keyframes stickyUnlockPop {
+    0% {
+        transform: scale(0.82);
+    }
+
+    60% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes goldShimmerSweep {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 150%;
+    }
+}
+
+.mobile-sticky-btn.is-unlocked {
+    animation: stickyUnlockPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.mobile-sticky-btn.is-unlocked:active {
+    transform: scale(0.92);
+}
+
+.mobile-sticky-btn.is-unlocked::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    transform: skewX(-20deg);
+    animation: goldShimmerSweep 0.9s ease 0.2s forwards;
+}
+
+/* Desktop Floating Pill Layout (768px and wider) */
+@media (min-width: 768px) {
+    .mobile-sticky-book {
+        display: flex !important;
+        left: 50%;
+        right: auto;
+        bottom: 1.5rem;
+        transform: translateX(-50%);
+        width: auto;
+        min-width: 440px;
+        max-width: 600px;
+        border-radius: 999px;
+        border: 1.5px solid #d8b26e;
+        padding: 0.75rem 1.35rem;
+        box-shadow: 0 12px 32px rgba(43, 10, 25, 0.35);
+
+        /* =========================================
+   INTERACTIVE HAIR LENGTH VISUAL GUIDE
+   ========================================= */
+        .length-guide-section {
+            padding: 4.5rem 1.5rem;
+            background-color: #ffffff;
+            border-top: 1px solid rgba(216, 178, 110, 0.25);
+        }
+
+        .length-guide-container {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .length-guide-header {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 2.25rem;
+        }
+
+        .length-guide-eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #d8b26e;
+            margin-bottom: 0.4rem;
+        }
+
+        .length-guide-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.85rem, 4vw, 2.55rem);
+            color: #38081e;
+            margin-bottom: 0.5rem;
+        }
+
+        .length-guide-header p {
+            color: #5c4b53;
+            font-size: 0.96rem;
+        }
+
+        .length-cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .length-cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        .length-tier-card {
+            background: #fff5f9;
+            border: 1.5px solid #e6dfd5;
+            border-radius: 18px;
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .length-tier-card:hover {
+            transform: translateY(-4px);
+            border-color: #d8b26e;
+            box-shadow: 0 12px 26px rgba(201, 15, 95, 0.12);
+        }
+
+        .length-visual-box {
+            width: 110px;
+            height: 135px;
+            margin: 0 auto 1rem;
+            background: #ffffff;
+            border: 1px solid rgba(216, 178, 110, 0.45);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .length-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff2a85 0%, #c90f5f 100%);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid #d8b26e;
+            margin-bottom: 0.65rem;
+        }
+
+        .length-tier-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #38081e;
+            margin-bottom: 0.25rem;
+        }
+
+        .length-price-note {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #c90f5f;
+            margin-bottom: 0.5rem;
+        }
+
+        .length-tier-card p {
+            font-size: 0.88rem;
+            color: #4a3b42;
+            line-height: 1.5;
+            margin: 0;
+        }
+    }
+}
+
+/* =========================================
+   INTERACTIVE HAIR LENGTH VISUAL GUIDE
+   ========================================= */
+.length-guide-section {
+    padding: 4.5rem 1.5rem;
+    background-color: #ffffff;
+    border-top: 1px solid rgba(216, 178, 110, 0.25);
+}
+
+.length-guide-container {
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.length-guide-header {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 2.25rem;
+}
+
+.length-guide-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #d8b26e;
+    margin-bottom: 0.4rem;
+}
+
+.length-guide-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.85rem, 4vw, 2.55rem);
+    color: #38081e;
+    margin-bottom: 0.5rem;
+}
+
+.length-guide-header p {
+    color: #5c4b53;
+    font-size: 0.96rem;
+}
+
+.length-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .length-cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+.length-tier-card {
+    background: #fff5f9;
+    border: 1.5px solid #d8b26e;
+    border-radius: 18px;
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.2s ease;
+}
+
+.length-tier-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(201, 15, 95, 0.12);
+}
+
+.length-visual-box {
+    width: 110px;
+    height: 135px;
+    margin: 0 auto 1rem;
+    background: #ffffff;
+    border: 1px solid rgba(216, 178, 110, 0.55);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.length-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff2a85 0%, #c90f5f 100%);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid #d8b26e;
+    margin-bottom: 0.65rem;
+}
+
+.length-tier-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #38081e;
+    margin-bottom: 0.25rem;
+}
+
+.length-price-note {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #c90f5f;
+    margin-bottom: 0.5rem;
+}
+
+.length-tier-card p {
+    font-size: 0.88rem;
+    color: #4a3b42;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Larger Desktop Floating Pill Layout (768px and wider) */
+@media (min-width: 768px) {
+    .mobile-sticky-book {
+        display: flex !important;
+        left: 50%;
+        right: auto;
+        bottom: 2rem;
+        transform: translateX(-50%);
+        width: auto;
+        min-width: 640px;
+        max-width: 780px;
+        border-radius: 999px;
+        border: 2px solid #d8b26e;
+        padding: 1rem 2rem;
+        gap: 2rem;
+        box-shadow: 0 16px 40px rgba(43, 10, 25, 0.42);
+    }
+
+    .mobile-sticky-text {
+        font-size: 1.05rem;
+    }
+
+    .mobile-sticky-text span {
+        font-size: 0.85rem;
+        margin-top: 0.15rem;
+    }
+
+    .mobile-sticky-btn {
+        padding: 0.9rem 1.85rem;
+        font-size: 1rem;
+    }
+
+    /* =========================================
+   HIDE STICKY BAR UNTIL BOOKING CONFIRMED
+   ========================================= */
+    #mobile-sticky-bar.is-hidden,
+    .mobile-sticky-book.is-hidden {
+        display: none !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    @keyframes stickyBarSlideUp {
+        0% {
+            opacity: 0;
+            transform: translateY(100%);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes stickyBarDesktopSlideUp {
+        0% {
+            opacity: 0;
+            transform: translate(-50%, 100%);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+    }
+
+    #mobile-sticky-bar.is-revealed,
+    .mobile-sticky-book.is-revealed {
+        display: flex !important;
+        animation: stickyBarSlideUp 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @media (min-width: 768px) {
+
+        #mobile-sticky-bar.is-revealed,
+        .mobile-sticky-book.is-revealed {
+            animation: stickyBarDesktopSlideUp 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+    }
+}
+
+/* =========================================
+   BOOKING MODAL -> HOT PINK & GOLD THEME
+   ========================================= */
+#bookingModal .modal-content {
+    background: linear-gradient(180deg, #fff5f9 0%, #ffffff 100%) !important;
+    border: 2px solid #d8b26e !important;
+    border-radius: 22px !important;
+    box-shadow: 0 20px 50px rgba(56, 8, 30, 0.35) !important;
+}
+
+#bookingModal h2,
+#bookingModal #bookingTitle {
+    color: #38081e !important;
+}
+
+#bookingModal label {
+    color: #7a1c47 !important;
+    font-weight: 600 !important;
+}
+
+#bookingModal input,
+#bookingModal select {
+    background-color: #ffffff !important;
+    border: 1.5px solid #e6bfd0 !important;
+    border-radius: 12px !important;
+    color: #38081e !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+#bookingModal input:focus,
+#bookingModal select:focus {
+    outline: none !important;
+    border-color: #ff2a85 !important;
+    box-shadow: 0 0 0 3px rgba(255, 42, 133, 0.16) !important;
+}
+
+#bookingModal .submit-btn {
+    background: linear-gradient(135deg, #ff2a85 0%, #c90f5f 100%) !important;
+    color: #ffffff !important;
+    border: 1.5px solid #d8b26e !important;
+    border-radius: 999px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    box-shadow: 0 8px 20px rgba(201, 15, 95, 0.28) !important;
+}
+
+#bookingModal .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(201, 15, 95, 0.38) !important;
+}
+
+/* =========================================
+   CUSTOM HOT-PINK & GOLD SCROLLBAR + BACK-TO-TOP
+   ========================================= */
+/* Custom Browser Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #fff0f6;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ff2a85 0%, #c90f5f 100%);
+    border-radius: 999px;
+    border: 2px solid #d8b26e;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ebd096 0%, #c99e52 100%);
+}
+
+/* Smooth Circular Gold Back-to-Top Button */
+.back-to-top-btn {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 5.5rem;
+    z-index: 997;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ebd096 0%, #c99e52 100%);
+    color: #38081e;
+    border: 2px solid #ff2a85;
+    font-size: 1.2rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(56, 8, 30, 0.28);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition: opacity 0.25s ease,
+        visibility 0.25s ease,
+        transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.2s ease;
+}
+
+.back-to-top-btn.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top-btn:hover {
+    transform: translateY(-3px) scale(1.06);
+    box-shadow: 0 12px 28px rgba(201, 15, 95, 0.35);
+}
+
+@media (min-width: 768px) {
+    .back-to-top-btn {
+        right: 2rem;
+        bottom: 2rem;
+        width: 50px;
+        height: 50px;
+    }
+}

@@ -139,4 +139,99 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   updateSummary();
+  // Unlock Sticky Mobile Button Only After Confirming Booking
+  const bookingForm = document.getElementById("bookingForm");
+  const stickyBar = document.getElementById("mobile-sticky-bar");
+  const stickyBtn = document.getElementById("mobile-sticky-btn");
+  const stickyTitle = document.getElementById("sticky-bar-title");
+  const stickySubtitle = document.getElementById("sticky-bar-subtitle");
+
+  function revealConfirmedBar(details) {
+    if (!stickyBar || !stickyBtn) return;
+    stickyBar.classList.remove("is-hidden");
+    stickyBar.classList.add("is-revealed");
+
+    stickyBtn.disabled = false;
+    stickyBtn.classList.remove("is-locked");
+    stickyBtn.classList.add("is-unlocked");
+    stickyBtn.textContent = "View Booking ✓";
+
+    if (stickyTitle)
+      stickyTitle.textContent = `Confirmed: ${details.chosenService}`;
+    if (stickySubtitle)
+      stickySubtitle.textContent = `${details.dateText} • Tap to view details`;
+  }
+
+  const savedBooking = sessionStorage.getItem("phs_confirmed_booking");
+  if (savedBooking) {
+    try {
+      revealConfirmedBar(JSON.parse(savedBooking));
+    } catch (e) {}
+  }
+
+  if (bookingForm && stickyBtn) {
+    bookingForm.addEventListener("submit", () => {
+      const dateText =
+        document
+          .querySelector(
+            '#bookingModal [id*="date"], #bookingModal .selected-date',
+          )
+          ?.textContent?.trim() || "Your Selected Date";
+      const serviceSelect = bookingForm.querySelector("select");
+      const chosenService = serviceSelect
+        ? serviceSelect.options[serviceSelect.selectedIndex]?.text
+        : "Appointment";
+
+      const details = { dateText, chosenService };
+      sessionStorage.setItem("phs_confirmed_booking", JSON.stringify(details));
+      revealConfirmedBar(details);
+    });
+
+    stickyBtn.addEventListener("click", () => {
+      if (stickyBtn.disabled) return;
+      const confirmSection = document.querySelector(
+        ".appointment-confirmation, #prep-policies",
+      );
+      if (confirmSection) {
+        confirmSection.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  }
+  // Filterable Client Lookbook
+  const filterBtns = document.querySelectorAll(".lookbook-filter-btn");
+  const lookbookCards = document.querySelectorAll(".lookbook-card");
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const filter = btn.dataset.filter;
+
+      lookbookCards.forEach((card) => {
+        if (filter === "all" || card.dataset.category === filter) {
+          card.classList.remove("is-filtered-out");
+        } else {
+          card.classList.add("is-filtered-out");
+        }
+      });
+    });
+  });
+
+  // 1-Click Copy Studio Email
+  const copyEmailBtn = document.getElementById("copy-email-btn");
+  const studioEmailEl = document.getElementById("studio-email-text");
+
+  if (copyEmailBtn && studioEmailEl) {
+    copyEmailBtn.addEventListener("click", () => {
+      navigator.clipboard
+        .writeText(studioEmailEl.textContent.trim())
+        .then(() => {
+          const original = copyEmailBtn.textContent;
+          copyEmailBtn.textContent = "Copied! ✓";
+          setTimeout(() => {
+            copyEmailBtn.textContent = original;
+          }, 2000);
+        });
+    });
+  }
 });

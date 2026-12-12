@@ -321,6 +321,81 @@
             </div>
         </div>
     </section>
+    <!-- Interactive Hair Length Visual Guide -->
+    <section id="length-guide" class="length-guide-section">
+        <div class="length-guide-container">
+            <div class="length-guide-header">
+                <span class="length-guide-eyebrow">FIND YOUR EXACT TIER</span>
+                <h2>Braid &amp; Loc Length Guide</h2>
+                <p>Not sure which length tier to select? Use our visual drop chart before estimating or booking your
+                    session.</p>
+            </div>
+
+            <div class="length-cards-grid">
+                <!-- Short -->
+                <article class="length-tier-card">
+                    <div class="length-visual-box">
+                        <svg width="84" height="115" viewBox="0 0 84 115" fill="none" aria-hidden="true">
+                            <circle cx="42" cy="24" r="13" stroke="#38081e" stroke-width="2" />
+                            <path d="M22 62C22 49 30 43 42 43C54 43 62 49 62 62V95H22V62Z" stroke="#38081e"
+                                stroke-width="2" />
+                            <!-- Hair drop to chin/neck -->
+                            <path d="M29 22C25 32 25 40 27 46M55 22C59 32 59 40 57 46" stroke="#ff2a85"
+                                stroke-width="3.5" stroke-linecap="round" />
+                            <line x1="12" y1="46" x2="72" y2="46" stroke="#d8b26e" stroke-width="1.5"
+                                stroke-dasharray="3 3" />
+                        </svg>
+                    </div>
+                    <span class="length-badge">12" – 14" Drop</span>
+                    <h3>Short Length</h3>
+                    <div class="length-price-note">Braids $100+ • Retwist $70</div>
+                    <p>Falls between your jawline and top of the shoulders. Lightweight, quick to style, and easy to
+                        maintain.</p>
+                </article>
+
+                <!-- Medium -->
+                <article class="length-tier-card">
+                    <div class="length-visual-box">
+                        <svg width="84" height="115" viewBox="0 0 84 115" fill="none" aria-hidden="true">
+                            <circle cx="42" cy="24" r="13" stroke="#38081e" stroke-width="2" />
+                            <path d="M22 62C22 49 30 43 42 43C54 43 62 49 62 62V95H22V62Z" stroke="#38081e"
+                                stroke-width="2" />
+                            <!-- Hair drop to mid-chest / collarbone -->
+                            <path d="M29 22C24 36 24 54 26 68M55 22C60 36 60 54 58 68" stroke="#ff2a85"
+                                stroke-width="3.5" stroke-linecap="round" />
+                            <line x1="12" y1="68" x2="72" y2="68" stroke="#d8b26e" stroke-width="1.5"
+                                stroke-dasharray="3 3" />
+                        </svg>
+                    </div>
+                    <span class="length-badge">18" – 22" Drop</span>
+                    <h3>Medium Length</h3>
+                    <div class="length-price-note">Braids $120+ • Retwist $80</div>
+                    <p>Our most requested everyday length—rests right past the collarbone down to mid-chest.</p>
+                </article>
+
+                <!-- Long -->
+                <article class="length-tier-card">
+                    <div class="length-visual-box">
+                        <svg width="84" height="115" viewBox="0 0 84 115" fill="none" aria-hidden="true">
+                            <circle cx="42" cy="24" r="13" stroke="#38081e" stroke-width="2" />
+                            <path d="M22 62C22 49 30 43 42 43C54 43 62 49 62 62V95H22V62Z" stroke="#38081e"
+                                stroke-width="2" />
+                            <!-- Hair drop to waist -->
+                            <path d="M29 22C23 42 23 70 25 94M55 22C61 42 61 70 59 94" stroke="#ff2a85"
+                                stroke-width="3.5" stroke-linecap="round" />
+                            <line x1="12" y1="94" x2="72" y2="94" stroke="#d8b26e" stroke-width="1.5"
+                                stroke-dasharray="3 3" />
+                        </svg>
+                    </div>
+                    <span class="length-badge">26" – 30" Drop</span>
+                    <h3>Long Length</h3>
+                    <div class="length-price-note">Braids $140+ • Retwist $90</div>
+                    <p>Dramatic mid-back to waist-length statement drop with extra fullness and movement.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <!-- Interactive Style & Price Estimator -->
     <section id="price-estimator" class="estimator-section">
         <div class="estimator-container">
@@ -367,8 +442,8 @@
                                 data-price="35">Boho Curls (+$35)</button>
                             <button type="button" class="est-pill" data-type="addon" data-value="Loc Detox"
                                 data-price="40">ACV Loc Detox (+$40)</button>
-                                <button type="button" class="est-pill" data-type="addon" data-value="Loc Style" data-price="10">Loc Style (+$10)</button>
-
+                            <button type="button" class="est-pill" data-type="addon" data-value="Loc Style"
+                                data-price="10">Loc Style (+$10)</button>
                         </div>
                     </div>
                 </div>
@@ -547,6 +622,13 @@
                 <span class="lookbook-eyebrow">@PUREHEARTEDSTUDIOZ</span>
                 <h2>Client Lookbook</h2>
                 <p>Fresh retwists, crisp parts, and protective styles straight from the Toronto studio chair.</p>
+            </div>
+            <div class="lookbook-filters" role="tablist" aria-label="Filter lookbook styles">
+                <button type="button" class="lookbook-filter-btn active" data-filter="all">All Styles</button>
+                <button type="button" class="lookbook-filter-btn" data-filter="locs">Locs</button>
+                <button type="button" class="lookbook-filter-btn" data-filter="braids">Braids</button>
+                <button type="button" class="lookbook-filter-btn" data-filter="twists-cornrows">Twists &amp;
+                    Cornrows</button>
             </div>
 
             <div class="lookbook-grid">
@@ -766,7 +848,17 @@
             </form>
         </div>
     </div>
-
+    <!-- Sticky Mobile Booking Status Bar -->
+    <div class="mobile-sticky-book is-hidden" id="mobile-sticky-bar">
+        <div class="mobile-sticky-text">
+            <strong id="sticky-bar-title">Pure Hearted Studioz</strong>
+            <span id="sticky-bar-subtitle">Complete your booking above to unlock</span>
+        </div>
+        <button type="button" id="mobile-sticky-btn" class="mobile-sticky-btn is-locked" disabled>
+            Confirm Above First
+        </button>
+    </div>
+    <button type="button" id="back-to-top" class="back-to-top-btn" aria-label="Back to top">↑</button>
     <script src="js/main.js"></script>
     <script src="js/motion.js"></script>
     <script src="js/service-picker.js"></script>
