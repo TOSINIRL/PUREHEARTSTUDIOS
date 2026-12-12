@@ -2,45 +2,57 @@ document.addEventListener("DOMContentLoaded", () => {
   const estimatorSection = document.getElementById("price-estimator");
   if (!estimatorSection) return;
 
-  // Edit your exact CAD prices & hours here anytime
+  // Synced directly with Pure Hearted Studioz Price List (CAD)
   const SERVICES = {
     "Loc Retwist": {
-      price: 95,
-      hours: "2 – 2.5 hrs",
+      price: 80,
+      plus: false,
+      hours: "1.5 – 2 hrs",
       matchText: "Loc Retwist",
     },
     "Starter Locs": {
-      price: 130,
-      hours: "3 – 4 hrs",
+      price: 80,
+      plus: false,
+      hours: "2.5 – 3.5 hrs",
       matchText: "Starter Locs",
     },
+    Twists: { price: 70, plus: false, hours: "2 – 3 hrs", matchText: "Twists" },
     "Single Braids": {
-      price: 140,
-      hours: "3.5 – 4.5 hrs",
+      price: 70,
+      plus: true,
+      hours: "2.5 – 3.5 hrs",
       matchText: "Single Braids",
     },
     "Straight Back Cornrows": {
-      price: 65,
-      hours: "1 – 1.5 hrs",
+      price: 16,
+      plus: true,
+      hours: "45 – 60 mins",
       matchText: "Straight Back Cornrows",
     },
     "Cornrows with Design": {
-      price: 85,
-      hours: "1.5 – 2 hrs",
+      price: 16,
+      plus: true,
+      hours: "1 – 1.5 hrs",
       matchText: "Cornrows with Design",
     },
-    Twists: { price: 120, hours: "3 – 4 hrs", matchText: "Twists" },
     "Short Braids": {
-      price: 150,
-      hours: "3.5 – 4.5 hrs",
+      price: 100,
+      plus: true,
+      hours: "3 – 4 hrs",
       matchText: "Short Braids",
     },
     "Medium Braids": {
-      price: 185,
-      hours: "4.5 – 5.5 hrs",
+      price: 120,
+      plus: true,
+      hours: "4 – 5 hrs",
       matchText: "Medium Braids",
     },
-    "Long Braids": { price: 220, hours: "6 – 7 hrs", matchText: "Long Braids" },
+    "Long Braids": {
+      price: 140,
+      plus: true,
+      hours: "5 – 6.5 hrs",
+      matchText: "Long Braids",
+    },
   };
 
   let selectedService = "Loc Retwist";
@@ -53,7 +65,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateSummary() {
     const base = SERVICES[selectedService] || {
-      price: 100,
+      price: 80,
+      plus: false,
       hours: "2 – 3 hrs",
     };
     let total = base.price;
@@ -64,15 +77,17 @@ document.addEventListener("DOMContentLoaded", () => {
       addonNames.push(`${name} (+$${cost})`);
     });
 
+    const plusSign = base.plus ? "+" : "";
     document.getElementById("est-selected-name").textContent = selectedService;
-    document.getElementById("est-total-price").textContent = `$${total} CAD`;
+    document.getElementById("est-total-price").textContent =
+      `$${total}${plusSign} CAD`;
     document.getElementById("est-total-time").textContent = base.hours;
 
     const breakdownEl = document.getElementById("est-breakdown");
     breakdownEl.textContent =
       addonNames.length > 0
-        ? `Includes base ${selectedService} ($${base.price}) + ${addonNames.join(", ")}.`
-        : `Base ${selectedService} estimate. Tap any add-on on the left to customize.`;
+        ? `Base ${selectedService} ($${base.price}${plusSign}) + ${addonNames.join(", ")}.`
+        : `Base ${selectedService} estimate ($${base.price}${plusSign}). Tap any add-on to customize.`;
   }
 
   stylePills.forEach((pill) => {
