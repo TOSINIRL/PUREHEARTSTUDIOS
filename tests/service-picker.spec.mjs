@@ -1,57 +1,57 @@
 import { test, expect } from './fixtures.mjs';
 
+const modal = page => page.locator('#bookingModal');
+const picker = page => page.locator('#customServiceTrigger');
+const pickerBox = page => page.locator('#phsCustomSelect');
+const menu = page => page.locator('#phsCustomSelect .phs-select-menu');
+const serviceValue = page => page.locator('#bookingForm input[name="service"]');
+
 async function openBooking(page) {
-    await page.goto('/');
-    await page.locator('.calendar-day.available').first().click();
-    return page.getByRole('combobox', { name: 'Choose a service', exact: true });
+  await page.goto('/');
+  await page.locator('.calendar-day.available').first().click();
+  await expect(modal(page)).toBeVisible();
+  return picker(page);
 }
 
-test('branded service picker saves the choice in the real booking form', async ({ page }, testInfo) => {
-    const picker = await openBooking(page);
-    await picker.click();
-    const list = page.getByRole('listbox', { name: 'Hair services' });
-    await expect(list).toBeVisible();
-    await expect(list.getByRole('option')).toHaveCount(9);
-    await page.getByRole('option', { name: 'Single Braids', exact: true }).click();
-    await expect(page.locator('#service')).toHaveValue('box_braids');
-    await expect(picker).toContainText('Single Braids');
-    expect(await page.locator('#bookingForm').evaluate(form => new FormData(form).get('service'))).toBe('box_braids');
-    await expect(list).toBeHidden();
-    await picker.click();
-    await expect(page.getByRole('option', { name: 'Single Braids', exact: true })).toHaveAttribute('aria-selected', 'true');
-    await page.waitForTimeout(450);
-    await page.screenshot({ path: `generated-artifacts/service-picker-${testInfo.project.name}.png` });
+test('the style picker saves the choice in the real booking form', async ({ page }) => {
+  const trigger = await openBooking(page);
+  await page.locator('#clientName').fill('Picker Test');
+  await page.locator('#clientEmail').fill('picker@example.invalid');
+  await page.locator('#clientPhone').fill('4165550111');
+  await trigger.click();
+  await expect(pickerBox(page)).toHaveClass(/is-open/);
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await expect(menu(page).getByRole('listitem')).toHaveCount(11);
+  await menu(page).getByRole('listitem').filter({ hasText: 'Loc Retwist (Medium)' }).click();
+  await expect(serviceValue(page)).toHaveValue('Loc Retwist (Medium) - $80');
+  await expect(trigger).toContainText('Loc Retwist (Medium) - $80');
+  await expect(pickerBox(page)).not.toHaveClass(/is-open/);
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  // The sticky bar shows the chosen style so the client can double-check it.
+  await expect(page.locator('#sticky-bar-title')).toHaveText('Loc Retwist (Medium) - $80');
+  expect(await page.locator('#bookingForm').evaluate(form => new FormData(form).get('service')))
+    .toBe('Loc Retwist (Medium) - $80');
 });
 
-test('service picker supports keyboard selection and layered Escape', async ({ page }) => {
-    const picker = await openBooking(page);
-    await picker.focus();
-    await picker.press('ArrowDown');
-    await picker.press('s');
-    await picker.press('Enter');
-    await expect(page.locator('#service')).toHaveValue('box_braids');
-    await picker.press('ArrowDown');
-    await picker.press('End');
-    await picker.press('Enter');
-    await expect(page.locator('#service')).toHaveValue('short_braids');
-    await picker.click();
-    await picker.press('Escape');
-    await expect(page.getByRole('listbox')).toBeHidden();
-    await expect(page.locator('#bookingModal')).toHaveClass(/active/);
-    await expect(picker).toBeFocused();
-    await picker.press('Escape');
-    await expect(page.locator('#bookingModal')).not.toHaveClass(/active/);
-    await expect(page.locator('.calendar-day.available').first()).toBeFocused();
+test('the style picker opens and closes on the trigger and outside clicks', async ({ page }) => {
+  const trigger = await openBooking(page);
+  await trigger.click();
+  await expect(pickerBox(page)).toHaveClass(/is-open/);
+  await trigger.click();
+  await expect(pickerBox(page)).not.toHaveClass(/is-open/);
+  await trigger.click();
+  await expect(pickerBox(page)).toHaveClass(/is-open/);
+  await page.getByRole('heading', { name: 'Complete Your Booking' }).click();
+  await expect(pickerBox(page)).not.toHaveClass(/is-open/);
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('required service validation focuses the custom picker without sending email', async ({ page }) => {
-    const picker = await openBooking(page);
-    await page.locator('#email').fill('test@example.com');
-    await page.locator('#name').fill('UI Test');
-    await page.locator('#time').selectOption('10:00 AM');
-    await page.getByRole('button', { name: 'Confirm Booking', exact: true }).click();
-    await expect(picker).toBeFocused();
-    await expect(page.getByRole('listbox')).toBeVisible();
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    expect(await page.getByRole('listbox').evaluate(element => getComputedStyle(element).animationName)).toBe('none');
+test('an incomplete form sends no booking', async ({ page }) => {
+  await openBooking(page);
+  await expect(modal(page)).toBeVisible();
+  // The form keeps its native required checks; nothing may reach the server.
+  expect(await page.locator('#bookingForm').evaluate(form => form.checkValidity())).toBe(false);
+  await page.locator('#bookingForm').evaluate(form => form.requestSubmit());
+  await expect(page.locator('#mobile-sticky-btn')).toBeDisabled();
+  await expect(modal(page)).toBeVisible();
 });

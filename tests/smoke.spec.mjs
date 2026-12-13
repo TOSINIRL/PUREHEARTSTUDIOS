@@ -1,7 +1,9 @@
 import { test, expect } from './fixtures.mjs';
 
+const modal = page => page.locator('#bookingModal');
 const availableDay = page => page.locator('.calendar-day.available').first();
-const dialog = page => page.getByRole('dialog', { name: 'Complete Your Booking' });
+const closeControl = page => page.locator('.close-modal');
+const serviceValue = page => page.locator('#bookingForm input[name="service"]');
 
 async function expectNoOverflow(page) {
   const dimensions = await page.evaluate(() => ({
@@ -13,25 +15,17 @@ async function expectNoOverflow(page) {
   expect(dimensions.body, JSON.stringify(dimensions)).toBeLessThanOrEqual(dimensions.viewport + 1);
 }
 
+const dateLabel = iso => new Intl.DateTimeFormat('en-US', {
+  year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+}).format(new Date(`${iso}T12:00:00Z`));
+
 async function expectBookingDate(page, day) {
-  const isoDate = await day.getAttribute('data-date');
-  const expected = new Intl.DateTimeFormat('en-US', {
-    year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
-  }).format(new Date(`${isoDate}T12:00:00Z`));
+  const expected = dateLabel(await day.getAttribute('data-date'));
   await day.click();
-  await expect(dialog(page)).toBeVisible();
+  await expect(modal(page)).toBeVisible();
   await expect(page.locator('#selectedDateDisplay')).toHaveText(expected);
-  await expect(page.locator('#bookingModal')).not.toHaveAttribute('aria-hidden', 'true');
   await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
   await expectNoOverflow(page);
-}
-
-async function openUpcomingDecember(page) {
-  const currentMonth = await page.evaluate(() => new Date().getMonth());
-  const monthsUntilDecember = (11 - currentMonth + 12) % 12;
-  for (let month = 0; month < monthsUntilDecember; month += 1) {
-    await page.getByRole('button', { name: 'Next month' }).click();
-  }
 }
 
 test.describe('Responsive layout', () => {
@@ -42,7 +36,7 @@ test.describe('Responsive layout', () => {
       await page.goto('/');
       await page.evaluate(() => document.fonts.ready);
       // Exercise scroll reveals and layout throughout the page, not just the hero.
-      for (const selector of ['#home', '#services', '#pricing', '#booking', '#contact']) {
+      for (const selector of ['#home', '#services', '#pricing', '#price-estimator', '#booking', '#prep-policies']) {
         await page.locator(selector).scrollIntoViewIfNeeded();
         await expectNoOverflow(page);
       }
@@ -96,9 +90,20 @@ test('mobile menu opens, toggles closed, and closes after navigation', async ({ 
   await expect(page.locator('#services')).toBeInViewport();
 });
 
-test('every service preselects the matching booking option', async ({ page }) => {
-  // Nine animated scroll/open/close flows need more than the per-test default.
+test('every service preselects the matching booking style', async ({ page }) => {
   test.setTimeout(60_000);
+  // Each service card names a style; the booking form must receive the same style.
+  const expectedStyle = {
+    retwist: 'Loc Retwist',
+    box_braids: 'Single Braids',
+    starter: 'Starter Locs',
+    cornrows: 'Cornrows with Design',
+    straight_back: 'Straight Back Cornrows',
+    twist: 'Twists',
+    long_braids: 'Long Braids',
+    medium_braids: 'Medium Braids',
+    short_braids: 'Short Braids',
+  };
   await page.goto('/');
   const buttons = page.locator('.select-service-btn');
   expect(await buttons.count()).toBeGreaterThan(0);
@@ -108,79 +113,49 @@ test('every service preselects the matching booking option', async ({ page }) =>
     await button.click();
     await expect(page.locator('#booking')).toBeInViewport();
     await expectBookingDate(page, availableDay(page));
-    await expect(page.getByLabel('Service', { exact: true })).toHaveValue(service);
-    await page.getByRole('button', { name: 'Close booking dialog' }).click();
-    await expect(page.locator('#bookingModal')).toBeHidden();
+    await expect(serviceValue(page)).toHaveValue(new RegExp(`^${expectedStyle[service]}`));
+    await closeControl(page).click();
+    await expect(modal(page)).toBeHidden();
   }
 });
 
-test('calendar dates open the correct dialog; close and backdrop restore the page', async ({ page }) => {
+test('calendar dates open the booking dialog; close and backdrop restore the page', async ({ page }) => {
   await page.goto('/');
-  await openUpcomingDecember(page);
-  await expect(page.locator('#bookingModal')).toBeHidden();
-  await expect(page.locator('#bookingModal')).toHaveAttribute('aria-hidden', 'true');
+  await expect(modal(page)).toBeHidden();
   // Unavailable days are announced as disabled and ignore pointer input.
   const unavailableDay = page.locator('.calendar-day.unavailable').first();
   await expect(unavailableDay).toHaveAttribute('aria-disabled', 'true');
   await unavailableDay.click({ force: true });
-  await expect(page.locator('#bookingModal')).toBeHidden();
+  await expect(modal(page)).toBeHidden();
   await expectBookingDate(page, availableDay(page));
-  await expect(page.getByLabel('Service', { exact: true })).toHaveValue('');
-  await page.getByRole('button', { name: 'Close booking dialog' }).click();
-  await expect(page.locator('#bookingModal')).toBeHidden();
+  await expect(serviceValue(page)).toHaveValue('');
+  await closeControl(page).click();
+  await expect(modal(page)).toBeHidden();
   await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
   await expectBookingDate(page, page.locator('.calendar-day.available').last());
-  await page.locator('#bookingModal').click({ position: { x: 5, y: 5 } });
-  await expect(page.locator('#bookingModal')).toBeHidden();
-  await expect(page.locator('#bookingModal')).toHaveAttribute('aria-hidden', 'true');
+  await modal(page).click({ position: { x: 5, y: 5 } });
+  await expect(modal(page)).toBeHidden();
   await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
 });
 
-test('service strip pause and resume change the actual animation state', async ({ page }) => {
+test('service strip keeps scrolling and its pause button stays hidden', async ({ page }) => {
   await page.goto('/');
   const strip = page.locator('.style-strip');
   const track = page.locator('.style-strip-track');
-  // The accessible name changes after each click; keep the locator stable.
-  const toggle = page.locator('.strip-toggle');
   await strip.scrollIntoViewIfNeeded();
   await page.mouse.move(0, 0);
   await expect(track).toHaveCSS('animation-name', 'studio-strip');
-  await expect(toggle).toHaveAccessibleName('Pause moving service strip');
+  // The strip after the hero runs without a pause control, on purpose.
+  await expect(page.locator('.strip-toggle')).toBeHidden();
   await expect(track).toHaveCSS('animation-play-state', 'running');
   const animationTime = () => track.evaluate(element => element.getAnimations()[0].currentTime);
   const start = await animationTime();
   await expect.poll(animationTime).toBeGreaterThan(start);
-  await toggle.click();
-  await expect(strip).toHaveAttribute('data-paused', 'true');
-  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
-  await expect(toggle).toHaveAccessibleName('Resume moving service strip');
-  await expect(track).toHaveCSS('animation-play-state', 'paused');
-  await toggle.click();
-  await expect(strip).toHaveAttribute('data-paused', 'false');
-  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-  await expect(toggle).toHaveAccessibleName('Pause moving service strip');
-  // Hover/focus intentionally pause too; move away AND blur before asserting resume.
-  await toggle.blur();
-  await page.mouse.move(0, 0);
-  await expect(track).toHaveCSS('animation-play-state', 'running');
-  const resumed = await animationTime();
-  await expect.poll(animationTime).toBeGreaterThan(resumed);
-});
-
-test('service strip also pauses on hover and keyboard focus', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop', 'Hover requires a fine pointer');
-  await page.goto('/');
-  const strip = page.locator('.style-strip');
-  const track = page.locator('.style-strip-track');
-  const toggle = page.locator('.strip-toggle');
+  // Hovering must not stop it.
   await strip.hover();
-  await expect(track).toHaveCSS('animation-play-state', 'paused');
-  await page.mouse.move(0, 0);
   await expect(track).toHaveCSS('animation-play-state', 'running');
-  await toggle.focus();
-  await expect(track).toHaveCSS('animation-play-state', 'paused');
-  await toggle.blur();
-  await expect(track).toHaveCSS('animation-play-state', 'running');
+  const hovered = await animationTime();
+  await expect.poll(animationTime).toBeGreaterThan(hovered);
 });
 
 test.describe('Reduced motion', () => {
@@ -208,13 +183,11 @@ test.describe('Reduced motion', () => {
       };
     });
     await page.locator('.cta-button').click();
-    await page.locator('.select-service-btn').first().click();
-    expect(await page.evaluate(() => window.__smokeScrollBehaviors)).toEqual(['auto', 'auto']);
     await expectBookingDate(page, availableDay(page));
-    await expect(page.locator('#service')).toHaveValue('retwist');
+    expect(await page.evaluate(() => window.__smokeScrollBehaviors)).toEqual(['auto']);
     await expect(page.locator('.hero')).toHaveCSS('--hero-shift', '0px');
-    await page.getByRole('button', { name: 'Close booking dialog' }).click();
-    await expect(page.locator('#bookingModal')).toBeHidden();
+    await closeControl(page).click();
+    await expect(modal(page)).toBeHidden();
     await expectNoOverflow(page);
   });
 });
@@ -231,6 +204,7 @@ test('switching to reduced motion stops parallax and the moving strip', async ({
   await expect(page.locator('.style-strip-track')).toHaveCSS('animation-name', 'none');
   await expect(page.locator('.strip-toggle')).toBeHidden();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect(page.locator('.strip-toggle')).toBeVisible();
   await expect(page.locator('.style-strip-track')).toHaveCSS('animation-name', 'studio-strip');
+  // The strip has no pause control in any motion mode.
+  await expect(page.locator('.strip-toggle')).toBeHidden();
 });

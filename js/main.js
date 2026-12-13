@@ -128,6 +128,18 @@ const previousMonthButton = document.querySelector('.calendar-nav.prev');
 const nextMonthButton = document.querySelector('.calendar-nav.next');
 // How many months past the current one the calendar lets people browse.
 const MONTHS_AHEAD = 3;
+// Service-card buttons name a style; the booking form stores the priced label.
+const SERVICE_NAMES = {
+    retwist: 'Loc Retwist',
+    box_braids: 'Single Braids',
+    starter: 'Starter Locs',
+    cornrows: 'Cornrows with Design',
+    straight_back: 'Straight Back Cornrows',
+    twist: 'Twists',
+    long_braids: 'Long Braids',
+    medium_braids: 'Medium Braids',
+    short_braids: 'Short Braids'
+};
 let visibleMonth = new Date();
 visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), 1);
 let selectedCalendarDate = '';
@@ -212,6 +224,24 @@ const getCalendarDateKey = date => [
     String(date.getDate()).padStart(2, '0')
 ].join('-');
 
+// Mirror a service choice into the custom picker and its hidden form field.
+const selectBookingService = serviceKey => {
+    const field = document.getElementById('serviceSelect');
+    const label = document.getElementById('customServiceLabel');
+    const wanted = SERVICE_NAMES[serviceKey] || serviceKey;
+    if (!field) return;
+    const option = Array.from(document.querySelectorAll('#phsCustomSelect .phs-select-menu li'))
+        .find(item => item.dataset.value.startsWith(wanted));
+    if (!option) return;
+    document.querySelectorAll('#phsCustomSelect .phs-select-menu li')
+        .forEach(item => item.classList.remove('is-selected'));
+    option.classList.add('is-selected');
+    field.value = option.dataset.value;
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    field.dispatchEvent(new Event('change', { bubbles: true }));
+    if (label) label.textContent = option.dataset.value;
+};
+
 const openBookingForDay = day => {
     if (modal.classList.contains('active')) return;
     clearTimeout(hideModalTimer);
@@ -229,13 +259,14 @@ const openBookingForDay = day => {
     previousBodyOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     backgroundElements = Array.from(document.body.children)
-        .filter(element => element !== modal && !['SCRIPT', 'STYLE'].includes(element.tagName))
+        .filter(element => element !== modal && element.id !== 'mobile-sticky-bar' &&
+            !['SCRIPT', 'STYLE'].includes(element.tagName))
         .map(element => [element, element.inert]);
     backgroundElements.forEach(([element]) => { element.inert = true; });
     closeModal.focus({ preventScroll: true });
 
     if (preSelectedService) {
-        document.getElementById('service').value = preSelectedService;
+        selectBookingService(preSelectedService);
     }
 };
 
@@ -347,7 +378,7 @@ bookingForm.addEventListener('submit', (e) => {
     submitBtn.disabled = true;
 
     // Put the chosen day into the hidden field so Netlify receives it.
-    const dateField = bookingForm.querySelector('#bookingDateValue');
+    const dateField = bookingForm.querySelector('#bookingDate');
     if (dateField) dateField.value = selectedDateDisplay.textContent;
 
     // Netlify Forms takes a normal form post, so the form body is sent as is.

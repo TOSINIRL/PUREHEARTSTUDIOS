@@ -756,9 +756,10 @@
         </div>
     </section>
     <!-- Booking Modal -->
-    <div id="bookingModal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
+    <div id="bookingModal" class="modal" aria-hidden="true" inert>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="bookingTitle"
+            aria-describedby="selectedDateDisplay" tabindex="-1">
+            <button type="button" class="close-modal" aria-label="Close booking dialog">&times;</button>
             <h2 id="bookingTitle">Complete Your Booking</h2>
             <p id="selectedDateDisplay" class="selected-date"></p>
             <form id="bookingForm" name="booking" method="POST" data-netlify="true">
@@ -809,7 +810,8 @@
         </div>
     </div>
     <script>
-        (function () {
+        // Wait for the whole page: the sticky bar sits below this script.
+        document.addEventListener('DOMContentLoaded', function () {
             var modal = document.getElementById('bookingModal');
             var form = document.getElementById('bookingForm');
             var stickyBar = document.getElementById('mobile-sticky-bar');
@@ -917,7 +919,7 @@
                     }
                 });
             }
-        })();
+        });
     </script>
 
     <!-- Sticky Mobile Booking Status Bar -->
