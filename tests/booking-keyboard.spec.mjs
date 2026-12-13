@@ -21,6 +21,8 @@ const dates = {
   nineteenth: testDate(19),
   twentieth: testDate(20),
 };
+// The custom picker button is the real Tab stop; the native select is hidden.
+const serviceTrigger = page => page.getByRole('combobox', { name: 'Choose a service' });
 const dateButton = (page, iso = dates.third) =>
   page.locator(`.calendar-day.available[data-date="${iso}"]`);
 
@@ -85,7 +87,7 @@ test.describe('Booking keyboard controls', () => {
       page.getByLabel('Email Address', { exact: true }),
       page.getByLabel('Preferred Time', { exact: true }),
       page.getByLabel('Full Name', { exact: true }),
-      page.getByLabel('Service', { exact: true }),
+      serviceTrigger(page),
       page.getByRole('button', { name: 'Confirm Booking', exact: true }),
     ];
     for (const control of [...controls.slice(1), controls[0]]) {
@@ -183,8 +185,10 @@ test.describe('Booking keyboard controls with stubbed delivery', () => {
     await page.getByLabel('Email Address', { exact: true }).fill('keyboard-test@example.invalid');
     await page.getByLabel('Preferred Time', { exact: true }).selectOption('10:00 AM');
     await page.getByLabel('Full Name', { exact: true }).fill('Keyboard Test');
-    const service = page.getByLabel('Service', { exact: true });
-    await service.selectOption('retwist');
+    const service = serviceTrigger(page);
+    await service.click();
+    await page.getByRole('option', { name: 'Loc Retwist', exact: true }).click();
+    await expect(page.locator('#service')).toHaveValue('retwist');
     const submit = page.locator('#bookingForm button[type="submit"]');
     await submit.focus();
     await page.keyboard.press('Enter');

@@ -119,7 +119,10 @@ test('calendar dates open the correct dialog; close and backdrop restore the pag
   await openUpcomingDecember(page);
   await expect(page.locator('#bookingModal')).toBeHidden();
   await expect(page.locator('#bookingModal')).toHaveAttribute('aria-hidden', 'true');
-  await page.locator('.calendar-day.unavailable').first().click();
+  // Unavailable days are announced as disabled and ignore pointer input.
+  const unavailableDay = page.locator('.calendar-day.unavailable').first();
+  await expect(unavailableDay).toHaveAttribute('aria-disabled', 'true');
+  await unavailableDay.click({ force: true });
   await expect(page.locator('#bookingModal')).toBeHidden();
   await expectBookingDate(page, availableDay(page));
   await expect(page.getByLabel('Service', { exact: true })).toHaveValue('');
