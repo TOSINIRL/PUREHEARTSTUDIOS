@@ -138,24 +138,51 @@ test('calendar dates open the booking dialog; close and backdrop restore the pag
   await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
 });
 
-test('service strip keeps scrolling and its pause button stays hidden', async ({ page }) => {
+test('service strip pause and resume change the actual animation state', async ({ page }) => {
   await page.goto('/');
   const strip = page.locator('.style-strip');
   const track = page.locator('.style-strip-track');
+  const toggle = page.locator('.strip-toggle');
   await strip.scrollIntoViewIfNeeded();
   await page.mouse.move(0, 0);
   await expect(track).toHaveCSS('animation-name', 'studio-strip');
-  // The strip after the hero runs without a pause control, on purpose.
-  await expect(page.locator('.strip-toggle')).toBeHidden();
+  await expect(toggle).toBeVisible();
+  await expect(toggle).toHaveAttribute('aria-label', 'Pause moving service strip');
   await expect(track).toHaveCSS('animation-play-state', 'running');
   const animationTime = () => track.evaluate(element => element.getAnimations()[0].currentTime);
   const start = await animationTime();
   await expect.poll(animationTime).toBeGreaterThan(start);
-  // Hovering must not stop it.
-  await strip.hover();
+  await toggle.click();
+  await expect(strip).toHaveAttribute('data-paused', 'true');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(toggle).toHaveAttribute('aria-label', 'Resume moving service strip');
+  await expect(track).toHaveCSS('animation-play-state', 'paused');
+  await toggle.click();
+  await expect(strip).toHaveAttribute('data-paused', 'false');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await expect(toggle).toHaveAttribute('aria-label', 'Pause moving service strip');
+  // Hover and focus pause too; leave the control before asserting it runs again.
+  await toggle.blur();
+  await page.mouse.move(0, 0);
   await expect(track).toHaveCSS('animation-play-state', 'running');
-  const hovered = await animationTime();
-  await expect.poll(animationTime).toBeGreaterThan(hovered);
+  const resumed = await animationTime();
+  await expect.poll(animationTime).toBeGreaterThan(resumed);
+});
+
+test('service strip also pauses on hover and keyboard focus', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Hover requires a fine pointer');
+  await page.goto('/');
+  const strip = page.locator('.style-strip');
+  const track = page.locator('.style-strip-track');
+  const toggle = page.locator('.strip-toggle');
+  await strip.hover();
+  await expect(track).toHaveCSS('animation-play-state', 'paused');
+  await page.mouse.move(0, 0);
+  await expect(track).toHaveCSS('animation-play-state', 'running');
+  await toggle.focus();
+  await expect(track).toHaveCSS('animation-play-state', 'paused');
+  await toggle.blur();
+  await expect(track).toHaveCSS('animation-play-state', 'running');
 });
 
 test.describe('Reduced motion', () => {
@@ -204,7 +231,6 @@ test('switching to reduced motion stops parallax and the moving strip', async ({
   await expect(page.locator('.style-strip-track')).toHaveCSS('animation-name', 'none');
   await expect(page.locator('.strip-toggle')).toBeHidden();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(page.locator('.strip-toggle')).toBeVisible();
   await expect(page.locator('.style-strip-track')).toHaveCSS('animation-name', 'studio-strip');
-  // The strip has no pause control in any motion mode.
-  await expect(page.locator('.strip-toggle')).toBeHidden();
 });

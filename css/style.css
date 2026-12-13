@@ -3314,17 +3314,6 @@ footer h3,
     animation-play-state: running !important;
 }
 
-/* Target the exact banner right below Hero */
-.hero+section button,
-.hero+div button {
-    display: none !important;
-}
-
-.hero+section *,
-.hero+div * {
-    animation-play-state: running !important;
-}
-
 /* =========================================
    STICKY MOBILE "BOOK NOW" BAR
    ========================================= */
